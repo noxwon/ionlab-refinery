@@ -743,15 +743,15 @@ export default function IonlabRefineryPage() {
             </div>
 
             <h1 className="text-2xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-              1kg 소량 모재부터 1인 1배치 단독 정련,
+              1kg 소량 모재부터 1인 1배치로 단독 정련합니다.
               <span className="mt-2 block bg-gradient-to-r from-amber-200 via-amber-400 to-amber-500 bg-clip-text text-transparent">
-                투명한 데이터로 고순도 순금을 회수합니다.
+                단계별 실측 기록을 공개하고 순금을 회수합니다.
               </span>
             </h1>
 
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              정찰제 공임과 단계별 실측 영상·사진 로그 공개로 의뢰인의 정당한
-              수율을 보장합니다.
+              정찰제 공임과 단계별 현장 사진·영상 기록으로 의뢰인의 정당한
+              수율을 지킵니다.
               <span className="mt-1 block text-xs text-slate-400">
                 (표준 98.5~99.5% 골드 비드 추출 · 99.9% 고순도 정제는 별도 상담)
               </span>
@@ -790,8 +790,8 @@ export default function IonlabRefineryPage() {
                 최소 1kg (1,000g)부터 작업 가능
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                대형 제련소에서 거절하는 1kg~5kg 소량 고품위 모재도 타 물량과
-                섞이지 않는 1인 1배치(Batch) 단독 공정으로 정밀 추출합니다.
+                대형 제련소가 받지 않는 1kg~5kg 소량 고품위 모재도 1인 1배치(Batch)
+                단독 공정으로 다른 물량과 섞지 않고 추출합니다.
               </p>
             </div>
 
@@ -800,14 +800,14 @@ export default function IonlabRefineryPage() {
                 <Clock className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-extrabold text-white">
-                금도금 1일 · IC칩 2일 초고속 정산
+                금도금 1일 · IC칩 2일 빠른 정산
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
                 금도금 모재는{" "}
                 <strong className="text-cyan-300">
-                  당일 오전 11시까지 접수/입고분에 한해 당일 1일 완성
+                  당일 오전 11시까지 접수·입고된 건에 한해 1일 안에 끝냅니다
                 </strong>
-                (이후 접수분 익일), IC/BGA 칩은 48시간 내 완료됩니다.
+                (이후 접수분은 익일). IC/BGA 칩은 48시간 안에 완료합니다.
               </p>
             </div>
 
@@ -816,12 +816,12 @@ export default function IonlabRefineryPage() {
                 <Award className="h-6 w-6" />
               </div>
               <h3 className="text-lg font-extrabold text-white">
-                고객별 누적 추출 이력 평생 관리
+                고객별 누적 추출 이력 계속 관리
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                첫 의뢰 시 등록한 이메일·전화번호로 재주문 시 과거 주문 내역과{" "}
+                첫 의뢰 때 등록한 이메일·전화번호로 다시 접수하면 지난 주문 내역과{" "}
                 <strong className="text-emerald-300">누적 금 추출량(g)</strong>을
-                한눈에 확인하실 수 있습니다.
+                바로 볼 수 있습니다.
               </p>
             </div>
           </div>
@@ -843,9 +843,9 @@ export default function IonlabRefineryPage() {
             <p className="mt-3 rounded-2xl border border-white/10 bg-slate-900/90 px-4 py-3 text-sm text-slate-300">
               이온랩은 공정 효율과 빠른 정산을 위해{" "}
               <strong className="font-bold text-amber-400">
-                즉시 약품 투입이 가능한 탈거/분리 모재
+                바로 약품을 넣을 수 있는 탈거·분리 모재
               </strong>
-              만 취급합니다.
+              만 받습니다.
             </p>
           </div>
 
@@ -865,25 +865,25 @@ export default function IonlabRefineryPage() {
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
                   순수 금도금 핀, 커넥터 단자, 절단된 골드핑거(RAM 슬롯 등),
-                  금도금 FPCB (플라스틱/철편 제거 상태)
+                  금도금 FPCB(플라스틱·철편 제거 상태)
                 </p>
                 <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-400">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
                     <span className="text-emerald-200">
-                      <strong>당일 오전 11시까지 입고/접수분</strong>에 한해 당일
-                      1일 완성 (이후 접수분은 익일 완료)
+                      <strong>당일 오전 11시까지 입고·접수된 건</strong>에 한해
+                      1일 안에 끝냅니다 (이후 접수분은 익일 완료)
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                    <span>주석/납 땜 부착 모재는 전처리 옵션으로 완벽 분리</span>
+                    <span>주석·납땜이 묻은 모재는 전처리 옵션으로 분리합니다</span>
                   </li>
                 </ul>
               </div>
               <div className="mt-6 flex items-center gap-1.5 rounded-xl bg-slate-950/80 px-3.5 py-2.5 text-xs text-emerald-300">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
-                <span>입고 적합 상태: 플라스틱 사출물 없이 도금 금속부만 분리된 상태</span>
+                <span>입고 적합 상태: 플라스틱 사출물을 떼고 도금 금속부만 남은 상태</span>
               </div>
             </div>
 
@@ -901,25 +901,25 @@ export default function IonlabRefineryPage() {
                   IC / BGA 칩 모재 (Chip Package)
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  기판에서 탈거된 순수 IC, BGA, QFP, 메모리 칩 단품 (에폭시 해체
-                  및 실리카 미세 여과 48시간 공정)
+                  기판에서 떼어낸 순수 IC, BGA, QFP, 메모리 칩 단품(에폭시 해체와
+                  실리카 미세 여과 48시간 공정)
                 </p>
                 <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-slate-400">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
                     <span>
-                      고온 탄화/화학적 에폭시 해체 후 본딩 와이어 전량 회수
+                      고온 탄화와 화학 공정으로 에폭시를 해체한 뒤 본딩 와이어를 회수합니다
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-400" />
-                    <span>실리카 슬러지 다중 감압 여과로 미립 금 손실 제로화</span>
+                    <span>실리카 슬러지는 여러 차례 감압 여과해 미세한 금 입자 손실을 줄입니다</span>
                   </li>
                 </ul>
               </div>
               <div className="mt-6 flex items-center gap-1.5 rounded-xl bg-slate-950/80 px-3.5 py-2.5 text-xs text-cyan-300">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-                <span>입고 적합 상태: PCB 기판에서 열풍/기계 탈거된 칩 단품 상태</span>
+                <span>입고 적합 상태: PCB 기판에서 열풍·기계로 탈거한 칩 단품</span>
               </div>
             </div>
 
@@ -941,8 +941,8 @@ export default function IonlabRefineryPage() {
                   똥칩
                 </p>
                 <div className="mt-4 rounded-2xl border border-rose-500/20 bg-rose-950/30 p-3.5 text-xs leading-relaxed text-rose-200">
-                  ※ 작업 전 <strong>무료 비전 AI 스캔</strong>으로 금 본딩 와이어
-                  함유 여부와 예상 품위를 먼저 판별해 드립니다.
+                  ※ 작업 전에 <strong>무료 비전 AI 스캔</strong>으로 금 본딩 와이어
+                  유무와 예상 품위를 먼저 확인해 드립니다.
                 </div>
               </div>
               <a
@@ -976,11 +976,11 @@ export default function IonlabRefineryPage() {
               투트랙(Two-Track) 표준 정련 요금표
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              의뢰인이 100% 납득할 수 있도록{" "}
+              의뢰인이 100% 확인하고 납득할 수 있도록{" "}
               <span className="font-semibold text-slate-200">
                 [기본 기술료 + 일일 인건비 + 약품·폐수 실비]
               </span>{" "}
-              원가 구성을 투명하게 공개합니다.
+              원가 구성을 그대로 공개합니다.
             </p>
           </div>
 
@@ -1155,10 +1155,10 @@ export default function IonlabRefineryPage() {
           <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-3.5 text-center text-xs text-amber-200 sm:text-sm">
             <Info className="h-4 w-4 shrink-0 text-amber-400" />
             <span>
-              <strong>순도 안내:</strong> 모든 기본 공정은 비용 대비 수율 효율이
-              가장 뛰어난 <strong>1차 정련 골드 비드(순도 98.5% ~ 99.5%)</strong>로
-              추출되며, <strong>99.9% 초고순도 정제</strong>가 필요한 경우 별도 사전
-              상담 후 맞춤 진행해 드립니다.
+              <strong>순도 안내:</strong> 모든 기본 공정은 비용 대비 회수 효율이
+              좋은 <strong>1차 정련 골드 비드(순도 98.5% ~ 99.5%)</strong>로
+              나옵니다. <strong>99.9% 초고순도 정제</strong>가 필요하시면 사전
+              상담 후 별도로 진행합니다.
             </span>
           </div>
         </div>
@@ -1182,9 +1182,9 @@ export default function IonlabRefineryPage() {
               인터랙티브 견적 & 기대수익 시뮬레이터
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              모재 중량을 <strong>그램(g) 단위</strong>로, 예상 금 추출량을{" "}
-              <strong>0.1g 단위</strong>로 부드럽게 슬라이드하여 정확한 작업 비용과
-              순수익을 확인하세요.
+              모재 중량은 <strong>그램(g) 단위</strong>로, 예상 금 추출량은{" "}
+              <strong>0.1g 단위</strong>로 움직여 작업 비용과 예상 순수익을 바로
+              계산해 보세요.
             </p>
           </div>
 
@@ -1677,9 +1677,8 @@ export default function IonlabRefineryPage() {
               4단계 투명 공정 & 고객 누적 추출 관리
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              첫 의뢰 시 등록하신 이메일과 전화번호로{" "}
-              <strong>과거 주문 이력과 누적 금 추출량(g)</strong>이 계속
-              적립·관리됩니다.
+              첫 의뢰 때 등록하신 이메일과 전화번호로{" "}
+              <strong>주문 이력과 누적 금 추출량(g)</strong>이 계속 쌓입니다.
             </p>
           </div>
 
@@ -1695,9 +1694,9 @@ export default function IonlabRefineryPage() {
                 입금 확인 & 모재 실측 계량
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                온라인 접수 후 작업비 입금이 확인되고 택배/방문 입고된 모재를
-                전자저울로 실측(g)하여 현장 사진·영상을 등록하면 1단계가
-                완료됩니다.
+                온라인 접수와 작업비 입금 확인이 끝나면 택배·방문 입고된 모재를
+                전자저울로 실측(g)합니다. 현장 사진·영상을 등록하면 1단계가
+                끝납니다.
               </p>
             </div>
 
@@ -1712,8 +1711,8 @@ export default function IonlabRefineryPage() {
                 단독 배치(Batch) 습식 정련
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                타 의뢰인의 물량과 절대 섞이지 않는 1인 1배치 독립 반응조
-                운영으로 수율 혼선을 원천 차단합니다.
+                1인 1배치 독립 반응조로 작업해 다른 의뢰인의 물량과 섞일 일이
+                없습니다.
               </p>
             </div>
 
@@ -1728,8 +1727,8 @@ export default function IonlabRefineryPage() {
                 순금 비드(Gold Button) 추출
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                고순도 1차 환원(98.5~99.5%) 후 고온 용융하여 골드 비드를
-                성형하고 0.01g 단위 확정 추출량을 고객 누적 계정에 기록합니다.
+                1차 환원(98.5~99.5%) 뒤 고온으로 녹여 골드 비드를 만들고, 0.01g
+                단위 확정 추출량을 고객 계정에 기록합니다.
               </p>
             </div>
 
@@ -1741,16 +1740,16 @@ export default function IonlabRefineryPage() {
                 <Coins className="h-5 w-5 text-emerald-400" />
               </div>
               <h3 className="mt-4 text-base font-extrabold text-white">
-                의뢰인 맞춤형 정산
+                의뢰인 맞춤 정산
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
                 추출된{" "}
                 <strong className="text-amber-300">[순금 실물 택배 발송]</strong>{" "}
-                또는{" "}
+                과{" "}
                 <strong className="text-emerald-300">
-                  [당일 시세 현금 매입 정산]
+                  [당일 시세 현금 정산]
                 </strong>{" "}
-                중 자유롭게 선택하실 수 있습니다.
+                중 원하시는 방식을 고르실 수 있습니다.
               </p>
             </div>
           </div>
@@ -1775,9 +1774,9 @@ export default function IonlabRefineryPage() {
               온라인 위탁 정련 작업 접수
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              첫 의뢰 고객님은 이메일과 전화번호로 계정이 자동 생성되며, 재방문
-              고객님은 기존 비밀번호로 전체 주문 내역과 누적 금 추출량이 통합
-              관리됩니다.
+              처음 의뢰하시면 이메일과 전화번호로 계정이 자동으로 만들어집니다.
+              다시 찾아오신 고객님은 기존 비밀번호로 전체 주문 내역과 누적 금
+              추출량을 함께 보실 수 있습니다.
             </p>
           </div>
 
@@ -2726,9 +2725,9 @@ export default function IonlabRefineryPage() {
               자주 묻는 질문 (소량 금 추출 · 위탁 정련 가이드)
             </h2>
             <p className="mt-2 text-sm text-slate-400">
-              금도금 핀·커넥터·단자 및 IC/BGA 반도체 칩 모재의 순금 회수율, 정련
-              비용, 1인 1배치 단독 공정 및 세무 정산에 대해 가장 많이 문의하시는
-              내용입니다.
+              금도금 핀·커넥터·단자와 IC/BGA 반도체 칩 모재의 순금 회수율, 정련
+              비용, 1인 1배치 단독 공정, 세무 정산에 대해 자주 들어오는
+              질문입니다.
             </p>
           </div>
 
@@ -2819,9 +2818,9 @@ export default function IonlabRefineryPage() {
                 </button>
               </div>
               <p className="mt-2 leading-relaxed text-slate-400">
-                본 서비스는 장물 및 출처 불명 귀금속 스크랩의 위탁을 엄격히
-                금지하며, 적법한 전자스크랩 및 산업용 모재만을 대상으로 안전한
-                표준 작업 절차(SOP)에 따라 운영됩니다.
+                본 서비스는 장물이나 출처가 불분명한 귀금속 스크랩의 위탁을
+                금지합니다. 적법한 전자스크랩과 산업용 모재만 표준 작업 절차(SOP)에
+                따라 안전하게 다룹니다.
               </p>
             </div>
           </div>
