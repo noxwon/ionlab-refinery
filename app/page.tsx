@@ -59,6 +59,8 @@ declare global {
   interface Window {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     daum?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    kakao?: any;
   }
 }
 
@@ -158,15 +160,15 @@ export default function IonlabRefineryPage() {
     }
   }, [clientName, accountHolderTouched]);
 
-  // 카카오 우편번호 서비스(postcode.v2.js) 스크립트 로드
+  // 카카오 우편번호 서비스(postcode.v2.js) 스크립트 로드 (t1.kakaocdn.net 전환)
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const scriptId = "kakao-daum-postcode-script";
+    const scriptId = "kakao-postcode-script";
     if (!document.getElementById(scriptId)) {
       const script = document.createElement("script");
       script.id = scriptId;
       script.src =
-        "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+        "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
       script.async = true;
       document.body.appendChild(script);
     }
@@ -174,9 +176,13 @@ export default function IonlabRefineryPage() {
 
   const handleOpenKakaoPostcode = () => {
     if (typeof window === "undefined") return;
+    const getPostcodeCtor = () =>
+      window.kakao?.Postcode || window.daum?.Postcode;
+
     const openModal = () => {
-      if (window.daum && window.daum.Postcode) {
-        new window.daum.Postcode({
+      const PostcodeCtor = getPostcodeCtor();
+      if (PostcodeCtor) {
+        new PostcodeCtor({
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           oncomplete: (data: any) => {
             const addr =
@@ -206,14 +212,23 @@ export default function IonlabRefineryPage() {
       }
     };
 
-    if (window.daum && window.daum.Postcode) {
+    if (getPostcodeCtor()) {
       openModal();
     } else {
-      const script = document.createElement("script");
-      script.src =
-        "https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
-      script.onload = () => openModal();
-      document.body.appendChild(script);
+      const scriptId = "kakao-postcode-script";
+      const existing = document.getElementById(
+        scriptId
+      ) as HTMLScriptElement | null;
+      if (existing) {
+        existing.addEventListener("load", openModal, { once: true });
+      } else {
+        const script = document.createElement("script");
+        script.id = scriptId;
+        script.src =
+          "https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js";
+        script.onload = () => openModal();
+        document.body.appendChild(script);
+      }
     }
   };
 
