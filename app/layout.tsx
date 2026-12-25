@@ -14,7 +14,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0B0F17",
+  themeColor: "#060709",
   colorScheme: "dark",
 };
 
@@ -111,10 +111,23 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
           rel="stylesheet"
           as="style"
           crossOrigin="anonymous"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap"
         />
         <script
           type="application/ld+json"
@@ -123,7 +136,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#0B0F17] text-slate-100 antialiased">
+      <body className="bg-[#060709] text-zinc-100 antialiased">
         {children}
       </body>
     </html>

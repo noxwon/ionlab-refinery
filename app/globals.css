@@ -4,6 +4,13 @@
 
 :root {
   color-scheme: dark;
+  --lux-obsidian: #060709;
+  --lux-surface: #0d0f13;
+  --lux-surface-2: #13161c;
+  --lux-gold: #d4af37;
+  --lux-gold-bright: #f2d98d;
+  --lux-gold-deep: #a67c22;
+  --lux-titanium: #8b95a5;
 }
 
 html {
@@ -15,13 +22,7 @@ body,
 button,
 input,
 select,
-textarea,
-code,
-pre,
-kbd,
-samp,
-.font-mono,
-.font-sans {
+textarea {
   font-family:
     "Pretendard Variable",
     Pretendard,
@@ -34,27 +35,105 @@ samp,
     "Apple SD Gothic Neo",
     "Noto Sans KR",
     "Malgun Gothic",
-    sans-serif !important;
+    sans-serif;
 }
 
 body {
-  background-color: #0b0f17;
-  color: #f8fafc;
+  background-color: var(--lux-obsidian);
+  color: #f4f4f5;
   letter-spacing: -0.015em;
-  overflow-x: hidden;
+  overflow-x: clip;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+p {
+  word-break: keep-all;
 }
 
 code,
 pre,
 .font-mono {
+  font-family:
+    "Geist Mono",
+    "Pretendard Variable",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* 부드러운 커스텀 레인지 슬라이더 (모바일 터치 & PC 드래그 최적화) */
+/* Dark Luxury Metal — brushed gunmetal surfaces & specular champagne-gold edges */
+.luxury-card {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 25, 32, 0.94) 0%,
+    rgba(11, 13, 17, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    transform 0.28s ease;
+}
+
+.luxury-card:hover {
+  border-color: rgba(212, 175, 55, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 217, 141, 0.2),
+    0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.luxury-panel {
+  background: #090b0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.luxury-gold-btn {
+  background: linear-gradient(135deg, #f5e09e 0%, #d4af37 52%, #b68d28 100%);
+  color: #07080a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 30px rgba(212, 175, 55, 0.22);
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+.luxury-gold-btn:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 16px 36px rgba(212, 175, 55, 0.34);
+}
+
+.luxury-gold-text {
+  background: linear-gradient(120deg, #fae7ae 0%, #d4af37 55%, #b88b2a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crisp readable borders for form controls */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* 부드러운 커스텀 레인지 슬라이더 (샴페인 골드 & 티타늄 톤) */
 input[type="range"].smooth-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 12px;
+  height: 10px;
   border-radius: 9999px;
   outline: none;
   transition: box-shadow 0.2s ease;
@@ -64,14 +143,14 @@ input[type="range"].smooth-slider {
 input[type="range"].smooth-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 4px solid #f59e0b;
+  background: radial-gradient(circle at 35% 30%, #fff4cc 0%, #d4af37 65%, #9c7420 100%);
+  border: 3px solid #090b0f;
   box-shadow:
-    0 0 0 4px rgba(245, 158, 11, 0.2),
-    0 6px 16px rgba(0, 0, 0, 0.55);
+    0 0 0 1px rgba(242, 217, 141, 0.75),
+    0 6px 18px rgba(0, 0, 0, 0.65);
   cursor: grab;
   transition:
     transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -79,42 +158,34 @@ input[type="range"].smooth-slider::-webkit-slider-thumb {
 }
 
 input[type="range"].smooth-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
+  transform: scale(1.09);
   box-shadow:
-    0 0 0 6px rgba(245, 158, 11, 0.3),
-    0 8px 20px rgba(0, 0, 0, 0.65);
+    0 0 0 2px rgba(242, 217, 141, 0.9),
+    0 8px 22px rgba(212, 175, 55, 0.28);
 }
 
 input[type="range"].smooth-slider::-webkit-slider-thumb:active {
   cursor: grabbing;
-  transform: scale(1.16);
-  box-shadow:
-    0 0 0 8px rgba(245, 158, 11, 0.35),
-    0 8px 24px rgba(0, 0, 0, 0.75);
+  transform: scale(1.15);
 }
 
 input[type="range"].smooth-slider.emerald-slider::-webkit-slider-thumb {
-  border-color: #10b981;
+  background: radial-gradient(circle at 35% 30%, #d1fae5 0%, #10b981 65%, #047857 100%);
+  border-color: #090b0f;
   box-shadow:
-    0 0 0 4px rgba(16, 185, 129, 0.22),
-    0 6px 16px rgba(0, 0, 0, 0.55);
-}
-
-input[type="range"].smooth-slider.emerald-slider::-webkit-slider-thumb:active {
-  box-shadow:
-    0 0 0 8px rgba(16, 185, 129, 0.35),
-    0 8px 24px rgba(0, 0, 0, 0.75);
+    0 0 0 1px rgba(110, 231, 183, 0.75),
+    0 6px 18px rgba(0, 0, 0, 0.65);
 }
 
 input[type="range"].smooth-slider::-moz-range-thumb {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 9999px;
-  background: #ffffff;
-  border: 4px solid #f59e0b;
+  background: radial-gradient(circle at 35% 30%, #fff4cc 0%, #d4af37 65%, #9c7420 100%);
+  border: 3px solid #090b0f;
   box-shadow:
-    0 0 0 4px rgba(245, 158, 11, 0.2),
-    0 6px 16px rgba(0, 0, 0, 0.55);
+    0 0 0 1px rgba(242, 217, 141, 0.75),
+    0 6px 18px rgba(0, 0, 0, 0.65);
   cursor: grab;
   transition: transform 0.15s ease;
 }
@@ -126,14 +197,27 @@ input[type="range"].smooth-slider::-moz-range-thumb {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0f17;
+  background: #060709;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #232730;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #3a404f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
