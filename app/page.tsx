@@ -142,6 +142,7 @@ export default function IonlabRefineryPage() {
     useState<OrderSubmissionPayload | null>(null);
   const [trackerOpen, setTrackerOpen] = useState<boolean>(false);
   const [adminOpen, setAdminOpen] = useState<boolean>(false);
+  const [aiScannerModalOpen, setAiScannerModalOpen] = useState<boolean>(false);
   const [trackerInitial, setTrackerInitial] = useState<{
     email: string;
     phone: string;
@@ -709,11 +710,15 @@ export default function IonlabRefineryPage() {
               href="https://scan.techplay.blog"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.03] px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white md:inline-flex"
+              onClick={(e) => {
+                e.preventDefault();
+                setAiScannerModalOpen(true);
+              }}
+              className="hidden items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-medium text-zinc-400 transition hover:border-[#D4AF37]/40 hover:text-[#F2D98D] md:inline-flex"
             >
-              <Sparkles className="h-3.5 w-3.5 text-zinc-300" />
+              <Sparkles className="h-3.5 w-3.5 text-zinc-500" />
               <span>AI 사전판독</span>
-              <ExternalLink className="h-3 w-3 opacity-70" />
+              <ExternalLink className="h-3 w-3 opacity-60" />
             </a>
             <button
               type="button"
@@ -1011,10 +1016,14 @@ export default function IonlabRefineryPage() {
                   href="https://scan.techplay.blog"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-between rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-[#D4AF37]/50 hover:text-[#F2D98D]"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setAiScannerModalOpen(true);
+                  }}
+                  className="inline-flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-[#D4AF37]/45 hover:text-[#F2D98D]"
                 >
                   <span>무료 비전 AI 사전 판독 바로가기</span>
-                  <ExternalLink className="h-4 w-4 text-[#D4AF37]" />
+                  <ExternalLink className="h-4 w-4 text-zinc-400" />
                 </a>
               </div>
             </div>
@@ -2908,7 +2917,11 @@ export default function IonlabRefineryPage() {
                     href="https://scan.techplay.blog"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-cyan-400 underline hover:text-cyan-300"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setAiScannerModalOpen(true);
+                    }}
+                    className="text-zinc-300 underline decoration-white/30 underline-offset-2 transition hover:text-[#F2D98D]"
                   >
                     AI 무료 사전판독 스캐너 (scan.techplay.blog)
                   </a>
@@ -3051,6 +3064,83 @@ export default function IonlabRefineryPage() {
 
       {/* 정련팀 전용 관리자 콘솔 모달 (`/admin` 페이지와 동일 기능) */}
       {adminOpen && <AdminDashboardView onClose={() => setAdminOpen(false)} />}
+
+      {/* AI 사전판독 스캐너 개발 중 / API 키 필요 안내 모달 */}
+      {aiScannerModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          onClick={() => setAiScannerModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ai-scanner-modal-title"
+        >
+          <div
+            className="luxury-card beam-border relative w-full max-w-md rounded-3xl p-6 sm:p-7"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setAiScannerModalOpen(false)}
+              aria-label="닫기"
+              className="absolute top-4 right-4 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-400 transition hover:border-white/25 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-3 py-1 text-xs font-semibold text-[#F2D98D]">
+              <Sparkles className="h-3.5 w-3.5 text-[#D4AF37]" />
+              <span>BETA · 개발 진행 중</span>
+            </div>
+
+            <h3
+              id="ai-scanner-modal-title"
+              className="mt-4 text-xl font-extrabold text-white"
+            >
+              AI 비전 사전 판독 스캐너 안내
+            </h3>
+
+            <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+              AI 사전 판독 스캐너(
+              <span className="font-mono text-zinc-200">scan.techplay.blog</span>
+              )는 현재{" "}
+              <strong className="text-white">
+                개발 및 고도화가 진행 중인 베타 서비스
+              </strong>
+              입니다.
+            </p>
+
+            <div className="luxury-panel mt-4 flex items-start gap-2.5 rounded-2xl p-4 text-xs leading-relaxed text-zinc-300">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E8C96D]" />
+              <span>
+                실제 이미지 판독 기능을 이용하시려면{" "}
+                <strong className="text-[#F2D98D]">별도의 API 키</strong>가
+                필요합니다. API 키가 없으신 경우 판독 기능이 제한될 수
+                있습니다.
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setAiScannerModalOpen(false)}
+                className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-white/30 hover:text-white"
+              >
+                닫기
+              </button>
+              <a
+                href="https://scan.techplay.blog"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setAiScannerModalOpen(false)}
+                className="luxury-gold-btn inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-extrabold"
+              >
+                <span>계속 이동하기 (scan.techplay.blog)</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
