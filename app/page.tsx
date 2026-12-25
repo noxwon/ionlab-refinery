@@ -143,6 +143,9 @@ export default function IonlabRefineryPage() {
   const [trackerOpen, setTrackerOpen] = useState<boolean>(false);
   const [adminOpen, setAdminOpen] = useState<boolean>(false);
   const [aiScannerModalOpen, setAiScannerModalOpen] = useState<boolean>(false);
+  const [legalModal, setLegalModal] = useState<"terms" | "privacy" | null>(
+    null
+  );
   const [trackerInitial, setTrackerInitial] = useState<{
     email: string;
     phone: string;
@@ -2975,26 +2978,52 @@ export default function IonlabRefineryPage() {
               </div>
             </div>
 
-            <div className="beam-border-subtle rounded-2xl border border-white/10 bg-[#0B0D12] p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 font-bold text-zinc-300">
-                  <Lock className="h-4 w-4 text-[#E8C96D]" />
-                  <span>컴플라이언스 및 안전 운영 고지</span>
+            <div className="beam-border-subtle flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0B0D12] p-5">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 font-bold text-zinc-300">
+                    <Lock className="h-4 w-4 text-[#E8C96D]" />
+                    <span>컴플라이언스 및 안전 운영 고지</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setAdminOpen(true)}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#080A0E] px-2.5 py-1 text-[11px] font-bold text-zinc-400 transition hover:border-[#D4AF37] hover:text-[#F2D98D]"
+                  >
+                    <Settings className="h-3 w-3" />
+                    <span>정련팀 관리자 콘솔</span>
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setAdminOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-[#080A0E] px-2.5 py-1 text-[11px] font-bold text-zinc-400 transition hover:border-[#D4AF37] hover:text-[#F2D98D]"
-                >
-                  <Settings className="h-3 w-3" />
-                  <span>정련팀 관리자 콘솔</span>
-                </button>
+                <p className="mt-2.5 leading-relaxed text-zinc-400">
+                  본 서비스는 장물이나 출처가 불분명한 귀금속 스크랩의 위탁을
+                  금지합니다. 적법한 전자스크랩과 산업용 모재만 표준 작업 절차(SOP)에
+                  따라 안전하게 다룹니다.
+                </p>
               </div>
-              <p className="mt-2 leading-relaxed text-zinc-400">
-                본 서비스는 장물이나 출처가 불분명한 귀금속 스크랩의 위탁을
-                금지합니다. 적법한 전자스크랩과 산업용 모재만 표준 작업 절차(SOP)에
-                따라 안전하게 다룹니다.
-              </p>
+
+              <div className="mt-5 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setLegalModal("terms")}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-[#D4AF37]/45 hover:text-[#F2D98D]"
+                  >
+                    <FileText className="h-3.5 w-3.5 text-zinc-400" />
+                    <span>이용약관</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLegalModal("privacy")}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/[0.07] px-3.5 py-2 text-xs font-bold text-[#F2D98D] transition hover:border-[#D4AF37]/60 hover:bg-[#D4AF37]/15"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" />
+                    <span>개인정보처리방침</span>
+                  </button>
+                </div>
+                <p className="mt-2.5 text-[11px] text-zinc-500">
+                  시행일: 2026년 12월 26일 · 위탁 정련 약관 및 개인정보 보호 안내
+                </p>
+              </div>
             </div>
           </div>
 
@@ -3137,6 +3166,232 @@ export default function IonlabRefineryPage() {
                 <span>계속 이동하기 (scan.techplay.blog)</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 이용약관 / 개인정보처리방침 모달 */}
+      {legalModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          onClick={() => setLegalModal(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+        >
+          <div
+            className="luxury-card beam-border relative flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* 헤더 & 탭 */}
+            <div className="border-b border-white/10 px-6 pt-6 pb-4">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="text-[11px] font-semibold tracking-wider text-[#E8C96D]">
+                    IONLAB LEGAL · 주식회사 이온랩
+                  </span>
+                  <h3
+                    id="legal-modal-title"
+                    className="mt-1 text-xl font-extrabold text-white"
+                  >
+                    {legalModal === "terms" ? "이용약관" : "개인정보처리방침"}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLegalModal(null)}
+                  aria-label="닫기"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-400 transition hover:border-white/25 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-4 inline-flex rounded-xl border border-white/10 bg-[#080A0E] p-1">
+                <button
+                  type="button"
+                  onClick={() => setLegalModal("terms")}
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                    legalModal === "terms"
+                      ? "bg-[#D4AF37]/20 text-[#F2D98D]"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  이용약관
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLegalModal("privacy")}
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                    legalModal === "privacy"
+                      ? "bg-[#D4AF37]/20 text-[#F2D98D]"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  개인정보처리방침
+                </button>
+              </div>
+            </div>
+
+            {/* 본문 (스크롤 영역) */}
+            <div className="overflow-y-auto px-6 py-5 text-xs leading-relaxed text-zinc-300 sm:text-sm">
+              {legalModal === "terms" ? (
+                <div className="space-y-5">
+                  <p className="text-zinc-400">
+                    본 약관은 주식회사 이온랩(이하 &ldquo;회사&rdquo;)이 제공하는 소규모
+                    정밀 습식 금 추출·위탁 정련(임가공) 서비스(이하
+                    &ldquo;서비스&rdquo;)의 이용 조건 및 권리·의무 사항을 규정합니다.
+                  </p>
+
+                  <section>
+                    <h4 className="font-bold text-white">제1조 (서비스 범위 및 입고 기준)</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      회사는 최소 1kg(1,000g) 이상의 탈거·분리된 금도금 모재(Track 1)
+                      및 IC/BGA 칩 모재(Track 2)를 대상으로 1인 1배치 단독 습식 정련을
+                      수행합니다. 해체되지 않은 통기판, 플라스틱 하우징 뭉치 등
+                      부적합 모재와 장물·출처 불명 스크랩은 접수 또는 작업이 거절될 수
+                      있습니다.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">제2조 (작업비 선입금 및 중량 오차 정산)</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      위탁 정련 작업비는 모재 입고 및 공정 착수 전 선입금을 원칙으로
+                      합니다. STEP 01 입고 실측 중량이 신청 중량 대비 ±100g 이내인
+                      경우 기존 요금을 유지하며, 이를 초과하는 경우 실측 중량 기준으로
+                      추가 정산 또는 차액 환불을 진행합니다.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">제3조 (예상 금액 및 현금 정산 기준)</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      시뮬레이터 및 접수 화면에 표시되는 금 추출량과 정산 금액은 모두
+                      사전 <strong className="text-[#F2D98D]">예상 수치</strong>입니다.
+                      최종 현금 정산 시에는 실제 추출된 순금 비드 중량(0.01g 단위)과
+                      추출 당일 <strong className="text-white">정련소 매입가</strong>를
+                      기준으로 산정하며, 선입금된 작업비는 별도 정산 후 세법상 공제
+                      항목(개인 3.3% 원천징수 등)을 반영해 의뢰인 본인 명의 계좌로
+                      이체합니다.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">제4조 (공정 기록 공개 및 취소·환불)</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      회사는 STEP 01~04 단계별 현장 사진·영상을 의뢰인 전용 조회
+                      화면에 공개합니다. 약품 투입(STEP 02) 착수 전에는 접수 취소 및
+                      선입금 전액 환불(반송 택배비 의뢰인 부담)이 가능하나, 화학 공정
+                      착수 이후에는 원상 복구가 불가능하므로 취소·환불이 제한됩니다.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">제5조 (회사의 면책 및 금지 사항)</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      의뢰인이 제출한 모재의 실제 금 함유량 편차, 미분류 혼입물, 허위
+                      신고로 인한 수율 차이 및 법적 분쟁에 대해서는 회사가 책임을 지지
+                      않습니다. 장물·도난품·불법 유출 귀금속 위탁이 확인될 경우 관계
+                      기관에 통보할 수 있습니다.
+                    </p>
+                  </section>
+
+                  <p className="border-t border-white/10 pt-3 text-xs text-zinc-500">
+                    부칙 · 시행일: 2026년 12월 26일 · 문의: 010-5798-0188 /
+                    techplay.blog@gmail.com
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-5">
+                  <p className="text-zinc-400">
+                    주식회사 이온랩(이하 &ldquo;회사&rdquo;)은 「개인정보 보호법」에
+                    따라 고객의 개인정보를 안전하게 처리하고 보호하기 위해 다음과
+                    같이 개인정보처리방침을 수립·공개합니다.
+                  </p>
+
+                  <section>
+                    <h4 className="font-bold text-white">1. 수집하는 개인정보 항목</h4>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-zinc-300">
+                      <li>기본 접수·고객 식별: 성함(상호), 휴대전화번호, 이메일, 조회용 비밀번호</li>
+                      <li>실물 수령 시: 수령 주소(우편번호, 도로명·상세주소)</li>
+                      <li>현금 정산 시: 은행명, 계좌번호, 예금주명, 세무 신고용 정보(생년월일 6자리 또는 사업자등록번호, 선택 제출 신분증 사본)</li>
+                      <li>서비스 기록: 모재 사진·영상, STEP 01~04 공정 로그, 주문·정산 이력</li>
+                    </ul>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">2. 개인정보의 이용 목적</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      위탁 정련 접수 확인, 단독 배치 작업 진행·실측 기록 안내(이메일
+                      및 카카오 알림톡 발송), 실물 순금 배송, 현금 정산 및 본인 명의
+                      일치 확인, 세법상 원천징수·지급명세서·세금계산서 신고, 재방문
+                      고객 누적 추출량 조회 서비스 제공에 한해 이용합니다.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">3. 보유 및 이용 기간</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      수집 목적 달성 시 지체 없이 파기하는 것을 원칙으로 하되,
+                      전자상거래법·국세기본법 등 관계 법령에 따라 거래·정산·세무 증빙
+                      기록은 <strong className="text-white">5년간</strong> 안전하게
+                      분리 보관 후 파기합니다. 신분증 사본은 세무 신고 확인 완료 후
+                      지체 없이 폐기 또는 법정 최소 기간 보관합니다.
+                    </p>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">4. 처리 위탁 및 제3자 제공</h4>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-zinc-300">
+                      <li>Cloudflare, Inc. — 웹사이트 호스팅, DB(D1)·보안 스토리지(R2) 운영</li>
+                      <li>주식회사 알리고(Aligo) — 주문·공정·정산 안내 카카오 알림톡 발송</li>
+                      <li>우체국 등 지정 택배사 — 순금 실물 안심소포(보험등기) 배송</li>
+                      <li>세무 대리인 / 국세청 — 법정 원천징수·지급명세서·세금계산서 신고</li>
+                    </ul>
+                  </section>
+
+                  <section>
+                    <h4 className="font-bold text-white">5. 안전성 확보 조치 및 정보주체 권리</h4>
+                    <p className="mt-1.5 text-zinc-300">
+                      회사는 HTTPS 암호화 전송, R2 보안 인증 열람, 관리자 PIN 접근
+                      통제 등 기술적·관리적 보호조치를 적용합니다. 고객은 언제든지
+                      본인 개인정보의 열람·정정·삭제를 요청할 수 있습니다.
+                    </p>
+                  </section>
+
+                  <section className="luxury-panel rounded-2xl p-4 text-xs text-zinc-300">
+                    <h4 className="font-bold text-[#F2D98D]">개인정보 보호책임자</h4>
+                    <p className="mt-1">
+                      상호: 주식회사 이온랩 (대표이사 원홍식) · 사업자등록번호:
+                      272-87-04029
+                    </p>
+                    <p className="mt-0.5">
+                      주소: 경기도 평택시 고덕면 도시지원1길 116, 208호 (평택
+                      G1지식산업센터)
+                    </p>
+                    <p className="mt-0.5">
+                      연락처: 010-5798-0188 · 이메일: techplay.blog@gmail.com
+                    </p>
+                  </section>
+
+                  <p className="border-t border-white/10 pt-3 text-xs text-zinc-500">
+                    시행일: 2026년 12월 26일
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* 하단 닫기 바 */}
+            <div className="flex items-center justify-end border-t border-white/10 px-6 py-4">
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="luxury-gold-btn inline-flex items-center justify-center rounded-xl px-5 py-2 text-xs font-extrabold"
+              >
+                확인
+              </button>
             </div>
           </div>
         </div>
