@@ -20,6 +20,20 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   letter-spacing: -0.015em;
+  word-break: keep-all;
+}
+
+h1,
+h2,
+h3,
+p {
+  word-break: keep-all;
+}
+
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-color: var(--color-muted);
 }
 
 code,

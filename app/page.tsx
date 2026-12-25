@@ -624,11 +624,11 @@ export default function IonlabRefineryPage() {
                   IONLAB{" "}
                   <span className="text-accent">REFINERY</span>
                 </span>
-                <span className="hidden rounded-none border border-accent-2-border bg-accent-2-soft px-2 py-0.5 text-[11px] font-medium text-accent-2 sm:inline-block">
+                <span className="hidden rounded-none border border-accent-2-border bg-accent-2-soft px-2 py-0.5 text-xs font-medium text-accent-2 sm:inline-block">
                   Precision Lab
                 </span>
               </div>
-              <p className="text-[11px] text-muted sm:text-xs">
+              <p className="text-xs text-muted sm:text-xs">
                 소규모 정밀 습식 금 추출 센터
               </p>
             </div>
@@ -645,7 +645,7 @@ export default function IonlabRefineryPage() {
                 <strong className="font-mono font-medium text-accent">
                   ₩{formatKRW(simGoldPrice)} / g
                 </strong>{" "}
-                <span className="hidden text-[11px] text-muted sm:inline">
+                <span className="hidden text-xs text-muted sm:inline">
                   (
                   {krxMeta.loading
                     ? "KRX 실시간 조회중..."
@@ -712,14 +712,14 @@ export default function IonlabRefineryPage() {
       <section className="relative overflow-hidden border-b border-rule bg-paper py-12 sm:py-20">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-none border border-accent-border bg-accent-soft px-4 py-1.5 text-xs font-medium text-accent sm:text-sm">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-none border border-rule bg-paper-2 px-4 py-1.5 text-xs font-medium text-ink-2 sm:text-sm">
               <BadgeCheck className="h-4 w-4 text-accent" />
               <span>특허출원 제10-2026-0182129호 기반 정밀 습식 정련</span>
             </div>
 
-            <h1 className="mx-auto text-2xl font-medium leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h1 className="mx-auto text-3xl font-medium leading-tight tracking-tight text-ink sm:text-5xl lg:text-[54px]">
               1kg 소량 모재부터 1인 1배치 단독 정련,
-              <span className="mt-2 block text-accent">
+              <span className="mt-2 block text-ink">
                 투명한 데이터로 고순도 순금을 회수합니다.
               </span>
             </h1>
@@ -758,26 +758,26 @@ export default function IonlabRefineryPage() {
           {/* 3대 핵심 신뢰 지표 */}
           <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
             <div className="group rounded-none border border-rule bg-paper-2 p-6 transition-colors hover:border-accent-border">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-none border border-accent-border bg-accent-soft text-accent">
-                <Scale className="h-5 w-5" />
+              <div className="flex items-center gap-2.5">
+                <Scale className="h-5 w-5 shrink-0 text-accent" />
+                <h3 className="text-lg font-medium text-ink">
+                  최소 1kg (1,000g)부터 작업 가능
+                </h3>
               </div>
-              <h3 className="text-lg font-medium text-ink">
-                최소 1kg (1,000g)부터 작업 가능
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 대형 제련소에서 거절하는 1kg~5kg 소량 고품위 모재도 타 물량과
                 섞이지 않는 1인 1배치(Batch) 단독 공정으로 정밀 추출합니다.
               </p>
             </div>
 
             <div className="group rounded-none border border-rule bg-paper-2 p-6 transition-colors hover:border-accent-2-border">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-none border border-accent-2-border bg-accent-2-soft text-accent-2">
-                <Clock className="h-5 w-5" />
+              <div className="flex items-center gap-2.5">
+                <Clock className="h-5 w-5 shrink-0 text-accent-2" />
+                <h3 className="text-lg font-medium text-ink">
+                  금도금 1일 · IC칩 2일 초고속 정산
+                </h3>
               </div>
-              <h3 className="text-lg font-medium text-ink">
-                금도금 1일 · IC칩 2일 초고속 정산
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 금도금 모재는{" "}
                 <strong className="text-accent-2">
                   당일 오전 11시까지 접수/입고분에 한해 당일 1일 완성
@@ -787,13 +787,13 @@ export default function IonlabRefineryPage() {
             </div>
 
             <div className="group rounded-none border border-rule bg-paper-2 p-6 transition-colors hover:border-success-border">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-none border border-success-border bg-success-soft text-success">
-                <Award className="h-5 w-5" />
+              <div className="flex items-center gap-2.5">
+                <Award className="h-5 w-5 shrink-0 text-success" />
+                <h3 className="text-lg font-medium text-ink">
+                  고객별 누적 추출 이력 평생 관리
+                </h3>
               </div>
-              <h3 className="text-lg font-medium text-ink">
-                고객별 누적 추출 이력 평생 관리
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">
+              <p className="mt-2 text-sm leading-relaxed text-muted">
                 첫 의뢰 시 등록한 이메일·전화번호로 재주문 시 과거 주문 내역과{" "}
                 <strong className="text-success">누적 금 추출량(g)</strong>을
                 한눈에 확인하실 수 있습니다.
@@ -809,12 +809,12 @@ export default function IonlabRefineryPage() {
       <section className="border-b border-rule py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-3xl">
+            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-4xl lg:text-[length:var(--text-section)]">
               작업 가능 품목 및 입고 기준 안내
             </h2>
             <p className="mt-3 rounded-none border border-rule bg-paper-2 px-4 py-3 text-sm text-ink-2">
               이온랩은 공정 효율과 빠른 정산을 위해{" "}
-              <strong className="font-bold text-accent">
+              <strong className="font-semibold text-accent">
                 즉시 약품 투입이 가능한 탈거/분리 모재
               </strong>
               만 취급합니다.
@@ -826,7 +826,7 @@ export default function IonlabRefineryPage() {
             <div className="flex flex-col justify-between rounded-none border border-success-border bg-paper-2 p-6">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-none border border-success-border bg-success-soft px-3 py-1 text-xs font-bold text-success">
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-success-border bg-success-soft px-3 py-1 text-xs font-semibold text-success">
                     <span className="h-2 w-2 rounded-none bg-success" />
                     <span>Track 1 · 1일 공정 (오전 11시 접수분 당일 완성)</span>
                   </span>
@@ -863,7 +863,7 @@ export default function IonlabRefineryPage() {
             <div className="flex flex-col justify-between rounded-none border border-accent-2-border bg-paper-2 p-6">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-none border border-accent-2-border bg-accent-2-soft px-3 py-1 text-xs font-bold text-accent-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-accent-2-border bg-accent-2-soft px-3 py-1 text-xs font-semibold text-accent-2">
                     <span className="h-2 w-2 rounded-none bg-accent-2" />
                     <span>Track 2 · 2일 공정 (48시간 특수 정련)</span>
                   </span>
@@ -899,7 +899,7 @@ export default function IonlabRefineryPage() {
             <div className="flex flex-col justify-between rounded-none border border-error-border bg-paper-2 p-6">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 rounded-none border border-error-border bg-error-soft px-3 py-1 text-xs font-bold text-error">
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-error-border bg-error-soft px-3 py-1 text-xs font-semibold text-error">
                     <span className="h-2 w-2 rounded-none bg-error" />
                     <span>입고 불가 (사전 해체 필요)</span>
                   </span>
@@ -921,7 +921,7 @@ export default function IonlabRefineryPage() {
                 href="https://scan.techplay.blog"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center justify-between rounded-none border border-accent-2-border bg-accent-2-soft px-4 py-2.5 text-xs font-bold text-accent-2 transition hover:bg-accent-2-soft"
+                className="mt-6 inline-flex items-center justify-between rounded-none border border-accent-2-border bg-accent-2-soft px-4 py-2.5 text-xs font-semibold text-accent-2 transition hover:bg-accent-2-soft"
               >
                 <span>무료 비전 AI 사전 판독 바로가기</span>
                 <ExternalLink className="h-4 w-4" />
@@ -941,7 +941,7 @@ export default function IonlabRefineryPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-3xl">
+            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-4xl lg:text-[length:var(--text-section)]">
               투트랙(Two-Track) 표준 정련 요금표
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -961,9 +961,12 @@ export default function IonlabRefineryPage() {
                   <span className="text-xs font-medium text-success">
                     TRACK 1 · GOLD PLATING
                   </span>
-                  <h3 className="mt-1 text-2xl font-semibold text-ink">
+                  <h3 className="mt-4 text-2xl font-semibold text-ink">
                     금도금 모재 (1일 완성)
                   </h3>
+                  <p className="mt-1 text-xs text-muted">
+                    기본 기술료·1일 인건비·약품 실비 정찰제
+                  </p>
                 </div>
                 <span className="rounded-none border border-success-border bg-success-soft px-3 py-1.5 text-xs font-medium text-success">
                   당일 오전 11시까지 접수분에 한함
@@ -1008,7 +1011,7 @@ export default function IonlabRefineryPage() {
                     <span className="text-sm font-semibold text-ink-2">
                       선택 전처리 옵션
                     </span>
-                    <span className="text-sm font-bold text-accent">
+                    <span className="text-sm font-semibold text-accent">
                       +15,000원 / kg
                     </span>
                   </div>
@@ -1018,16 +1021,16 @@ export default function IonlabRefineryPage() {
                 </div>
 
                 <div className="rounded-none border border-rule bg-paper-3 p-4">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-accent">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-accent">
                     <Sparkles className="h-4 w-4" />
                     <span>고수율 연동 기준 (10g 이상 추출 시)</span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-ink-2">
-                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-bold text-accent">
+                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-semibold text-accent">
                       [기본 작업비]
                     </span>
                     와{" "}
-                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-bold text-accent">
+                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-semibold text-accent">
                       [추출 순금 가치의 10% + 약품 실비]
                     </span>{" "}
                     중 큰 금액(Max) 적용
@@ -1043,9 +1046,12 @@ export default function IonlabRefineryPage() {
                   <span className="text-xs font-medium text-accent-2">
                     TRACK 2 · IC / BGA PACKAGE
                   </span>
-                  <h3 className="mt-1 text-2xl font-semibold text-ink">
+                  <h3 className="mt-4 text-2xl font-semibold text-ink">
                     IC / BGA 칩 모재 (2일 완성)
                   </h3>
+                  <p className="mt-1 text-xs text-muted">
+                    에폭시 해체·다중 여과·탄화 실비 정찰제
+                  </p>
                 </div>
                 <span className="rounded-none border border-accent-2-border bg-accent-2-soft px-3 py-1.5 text-xs font-medium text-accent-2">
                   48시간 정밀 공정
@@ -1091,7 +1097,7 @@ export default function IonlabRefineryPage() {
                     <span className="text-sm font-semibold text-ink-2">
                       선택 전처리 옵션
                     </span>
-                    <span className="text-sm font-bold text-accent">
+                    <span className="text-sm font-semibold text-accent">
                       +25,000원 / kg
                     </span>
                   </div>
@@ -1101,16 +1107,16 @@ export default function IonlabRefineryPage() {
                 </div>
 
                 <div className="rounded-none border border-rule bg-paper-3 p-4">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-accent">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-accent">
                     <Sparkles className="h-4 w-4" />
                     <span>고수율 연동 기준 (15g 이상 추출 시)</span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-ink-2">
-                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-bold text-accent">
+                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-semibold text-accent">
                       [기본 작업비]
                     </span>
                     와{" "}
-                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-bold text-accent">
+                    <span className="rounded bg-paper-2 px-1.5 py-0.5 font-sans font-semibold text-accent">
                       [추출 순금 가치의 12% + 약품 실비]
                     </span>{" "}
                     중 큰 금액(Max) 적용
@@ -1143,7 +1149,7 @@ export default function IonlabRefineryPage() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-3xl">
+            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-4xl lg:text-[length:var(--text-section)]">
               인터랙티브 견적 & 기대수익 시뮬레이터
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -1165,45 +1171,30 @@ export default function IonlabRefineryPage() {
                   <button
                     type="button"
                     onClick={() => handleTrackSwitch("plating")}
-                    className={`flex items-center justify-between rounded-none border p-4 text-left transition ${ simTrack === "plating" ? "border-accent-border bg-accent-soft text-ink " : "border-rule bg-paper-3 text-muted hover:border-rule" }`}
+                    className={`flex h-12 items-center justify-between gap-2 whitespace-nowrap rounded-none border px-4 text-left text-sm font-medium transition ${ simTrack === "plating" ? "border-accent-border bg-accent-soft text-ink" : "border-rule bg-paper-3 text-muted hover:border-muted" }`}
                   >
-                    <div>
-                      <div className="whitespace-nowrap text-sm font-medium">
-                        금도금 모재 (1일 완성)
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-accent">
-                        오전 11시까지 접수분 당일 완성
-                      </div>
-                      <div className="mt-0.5 text-xs text-muted">
-                        기본 13만 / 추가 +3만/kg
-                      </div>
-                    </div>
+                    <span>금도금 모재 (1일)</span>
                     <Layers
-                      className={`h-5 w-5 shrink-0 ${ simTrack === "plating" ? "text-accent" : "text-muted" }`}
+                      className={`h-4 w-4 shrink-0 ${ simTrack === "plating" ? "text-accent" : "text-muted" }`}
                     />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => handleTrackSwitch("ic")}
-                    className={`flex items-center justify-between rounded-none border p-4 text-left transition ${ simTrack === "ic" ? "border-accent-2-border bg-accent-2-soft text-ink " : "border-rule bg-paper-3 text-muted hover:border-rule" }`}
+                    className={`flex h-12 items-center justify-between gap-2 whitespace-nowrap rounded-none border px-4 text-left text-sm font-medium transition ${ simTrack === "ic" ? "border-accent-2-border bg-accent-2-soft text-ink" : "border-rule bg-paper-3 text-muted hover:border-muted" }`}
                   >
-                    <div>
-                      <div className="whitespace-nowrap text-sm font-medium">
-                        IC/BGA 칩 모재 (2일 완성)
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-accent-2">
-                        에폭시 해체·다중여과 48시간
-                      </div>
-                      <div className="mt-0.5 text-xs text-muted">
-                        기본 23만 / 추가 +6만/kg
-                      </div>
-                    </div>
+                    <span>IC/BGA 칩 (2일)</span>
                     <Cpu
-                      className={`h-5 w-5 shrink-0 ${ simTrack === "ic" ? "text-accent-2" : "text-muted" }`}
+                      className={`h-4 w-4 shrink-0 ${ simTrack === "ic" ? "text-accent-2" : "text-muted" }`}
                     />
                   </button>
                 </div>
+                <p className="mt-2 text-xs text-muted">
+                  {simTrack === "plating"
+                    ? "오전 11시까지 접수분 당일 완성 · 기본 13만 / 추가 +3만/kg"
+                    : "에폭시 해체·다중여과 48시간 · 기본 23만 / 추가 +6만/kg"}
+                </p>
               </div>
 
               {/* 2. 의뢰 중량 슬라이더 (1,000g ~ 5,000g, 1g 단위 부드러운 슬라이드) */}
@@ -1213,7 +1204,7 @@ export default function IonlabRefineryPage() {
                     <label className="text-xs font-medium text-ink-2">
                       2. 의뢰 중량 (그램 단위 정밀 조절)
                     </label>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs text-muted">
                       1,000g(1.00kg) ~ 5,000g(5.00kg) · 1g 단위 연속 슬라이드
                     </p>
                   </div>
@@ -1235,9 +1226,9 @@ export default function IonlabRefineryPage() {
                             );
                           }
                         }}
-                        className="w-28 rounded-none border border-accent-border bg-paper-2 px-3 py-1.5 pr-7 text-right font-mono text-sm font-semibold text-accent focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                        className="h-11 w-28 rounded-none border border-muted bg-paper-2 px-3 pr-7 text-right font-mono text-sm font-semibold text-accent focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs font-bold text-accent">
+                      <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs font-semibold text-accent">
                         g
                       </span>
                     </div>
@@ -1271,7 +1262,7 @@ export default function IonlabRefineryPage() {
                         key={g}
                         type="button"
                         onClick={() => setSimWeightGrams(g)}
-                        className={`rounded-none px-2.5 py-1 text-xs font-bold transition ${ simWeightGrams === g ? "bg-accent text-accent-ink" : "border border-rule-2 bg-paper-2 text-muted hover:text-ink" }`}
+                        className={`rounded-none px-2.5 py-1 text-xs font-semibold transition ${ simWeightGrams === g ? "bg-accent text-accent-ink" : "border border-rule-2 bg-paper-2 text-muted hover:text-ink" }`}
                       >
                         {g / 1000}kg
                       </button>
@@ -1288,7 +1279,7 @@ export default function IonlabRefineryPage() {
                             Math.max(1000, Math.min(5000, prev + delta))
                           )
                         }
-                        className="rounded-none border border-rule bg-paper-2 px-2 py-1 font-mono text-[11px] font-bold text-ink-2 transition hover:border-accent-border hover:text-accent"
+                        className="rounded-none border border-rule bg-paper-2 px-2 py-1 font-mono text-xs font-semibold text-ink-2 transition hover:border-accent-border hover:text-accent"
                       >
                         {delta > 0 ? `+${delta}g` : `${delta}g`}
                       </button>
@@ -1312,7 +1303,7 @@ export default function IonlabRefineryPage() {
                     className="mt-0.5 h-4 w-4 rounded border-rule bg-paper-2 text-accent focus:ring-accent"
                   />
                   <div className="text-xs">
-                    <div className="font-bold text-ink">
+                    <div className="font-semibold text-ink">
                       {simTrack === "plating"
                         ? "주석/납(땜) 제거 전처리 필요 (+15,000원/kg · g단위 비례)"
                         : "방열판(구리 뚜껑) 제거 필요 (+25,000원/kg · g단위 비례)"}
@@ -1331,7 +1322,7 @@ export default function IonlabRefineryPage() {
                     <label className="text-xs font-medium text-ink-2">
                       4. 예상 금 추출량 (0.1g 단위 정밀 조절)
                     </label>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs text-muted">
                       1.0g ~ 30.0g · 드래그 또는 미세 버튼으로 정밀 시뮬레이션
                     </p>
                   </div>
@@ -1355,9 +1346,9 @@ export default function IonlabRefineryPage() {
                             );
                           }
                         }}
-                        className="w-24 rounded-none border border-success-border bg-paper-2 px-3 py-1.5 pr-7 text-right font-mono text-sm font-semibold text-success focus:border-success-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                        className="h-11 w-24 rounded-none border border-muted bg-paper-2 px-3 pr-7 text-right font-mono text-sm font-semibold text-success focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs font-bold text-success">
+                      <span className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-xs font-semibold text-success">
                         g
                       </span>
                     </div>
@@ -1390,7 +1381,7 @@ export default function IonlabRefineryPage() {
                         key={val}
                         type="button"
                         onClick={() => setSimExpectedGold(val)}
-                        className={`rounded-none px-2.5 py-1 text-xs font-bold transition ${ simExpectedGold === val ? "bg-success text-accent-ink" : "border border-rule-2 bg-paper-2 text-muted hover:text-ink" }`}
+                        className={`rounded-none px-2.5 py-1 text-xs font-semibold transition ${ simExpectedGold === val ? "bg-success text-accent-ink" : "border border-rule-2 bg-paper-2 text-muted hover:text-ink" }`}
                       >
                         {val}g
                       </button>
@@ -1410,7 +1401,7 @@ export default function IonlabRefineryPage() {
                             )
                           )
                         }
-                        className="rounded-none border border-rule bg-paper-2 px-2 py-1 font-mono text-[11px] font-bold text-ink-2 transition hover:border-success-border hover:text-success"
+                        className="rounded-none border border-rule bg-paper-2 px-2 py-1 font-mono text-xs font-semibold text-ink-2 transition hover:border-success-border hover:text-success"
                       >
                         {delta > 0 ? `+${delta}g` : `${delta}g`}
                       </button>
@@ -1429,17 +1420,17 @@ export default function IonlabRefineryPage() {
 
               {/* 5. 금 시세 입력값 (KRX 연동 + 수정 가능) */}
               <div>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <label className="block text-xs font-medium text-muted">
                     5. 적용 금 시세 (1g 기준 · KRX 실시간 연동 / 직접 수정 가능)
                   </label>
                   <button
                     type="button"
                     onClick={fetchLiveGoldPrice}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline"
+                    className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-accent hover:underline"
                   >
                     <RefreshCw className="h-3 w-3" />
-                    KRX 시세 다시 불러오기
+                    KRX 시세 갱신
                   </button>
                 </div>
                 <div className="mt-2 flex items-center gap-3">
@@ -1453,7 +1444,7 @@ export default function IonlabRefineryPage() {
                       onChange={(e) =>
                         setSimGoldPrice(Math.max(0, Number(e.target.value) || 0))
                       }
-                      className="w-full rounded-none border border-rule bg-paper-3 px-4 py-3 text-sm font-bold text-accent focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                      className="w-full rounded-none border border-muted bg-paper-3 px-4 py-3 text-sm font-semibold text-accent focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                     />
                     <span className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-xs text-muted">
                       원 / g
@@ -1487,13 +1478,13 @@ export default function IonlabRefineryPage() {
                 <div className="mt-5 space-y-3 text-sm">
                   <div className="flex justify-between text-ink-2">
                     <span>선택 트랙</span>
-                    <span className="font-bold text-ink">
+                    <span className="font-semibold text-ink">
                       {simResult.trackName}
                     </span>
                   </div>
                   <div className="flex justify-between text-ink-2">
                     <span>정밀 의뢰 중량</span>
-                    <span className="font-mono font-bold text-accent">
+                    <span className="font-mono font-semibold text-accent">
                       {simResult.weight.toFixed(2)} kg (
                       {simResult.weightGrams.toLocaleString()} g)
                     </span>
@@ -1524,7 +1515,7 @@ export default function IonlabRefineryPage() {
 
                   <div className="border-t border-rule pt-3">
                     <div className="flex items-baseline justify-between">
-                      <span className="font-bold text-ink-2">
+                      <span className="font-semibold text-ink-2">
                         추출 금 총 가치 (V · {simResult.expectedGold.toFixed(1)}
                         g)
                       </span>
@@ -1535,7 +1526,7 @@ export default function IonlabRefineryPage() {
                   </div>
 
                   <div className="flex items-baseline justify-between">
-                    <span className="font-bold text-ink-2">
+                    <span className="font-semibold text-ink-2">
                       최종 청구 작업비 (수수료)
                     </span>
                     <span className="text-lg font-medium text-error">
@@ -1547,10 +1538,10 @@ export default function IonlabRefineryPage() {
                 {/* 의뢰인 최종 순수익 박스 */}
                 <div className="mt-6 rounded-none border border-accent-border bg-paper-3 p-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-accent">
+                    <span className="text-xs font-semibold text-accent">
                       의뢰인 최종 예상 수령액 (추출 전 가상 시뮬레이션)
                     </span>
-                    <span className="rounded bg-accent-soft px-2 py-0.5 text-[10px] font-medium text-accent">
+                    <span className="rounded bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">
                       추출 당일 시세로 최종 확정
                     </span>
                   </div>
@@ -1562,7 +1553,7 @@ export default function IonlabRefineryPage() {
                   <p className="mt-1.5 text-xs text-muted">
                     실물 순금 비드({simResult.expectedGold.toFixed(1)}g) 택배/방문 수령 또는 정련소 당일 매입가 기준 현금 계좌 정산 선택 가능
                   </p>
-                  <p className="mt-1 text-[11px] text-accent leading-relaxed">
+                  <p className="mt-1 text-xs text-accent leading-relaxed">
                     ※ 현금 정산 시 실제 정산 송금액은 STEP 03 공정 완료일의 [정련소 순금비드 당일 매입 시세(KRX 공인 기준가의 97.5%)] 및 실제 추출 순금량으로 최종 확정 산출됩니다. (※ STEP 01에서 선입금하신 작업비는 이중 차감하지 않고 금 매입대금 전액을 송금해 드립니다.)
                   </p>
                 </div>
@@ -1602,7 +1593,7 @@ export default function IonlabRefineryPage() {
       <section className="border-b border-rule bg-paper-3 py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-3xl">
+            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-4xl lg:text-[length:var(--text-section)]">
               4단계 투명 공정 & 고객 누적 추출 관리
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -1696,7 +1687,7 @@ export default function IonlabRefineryPage() {
       >
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-3xl">
+            <h2 className="mx-auto text-2xl font-medium text-ink sm:text-4xl lg:text-[length:var(--text-section)]">
               온라인 위탁 정련 작업 접수
             </h2>
             <p className="mt-2 text-sm text-muted">
@@ -1713,7 +1704,7 @@ export default function IonlabRefineryPage() {
             {/* 1. 의뢰인 기본 정보 (이메일 + 연락처 + 성함) */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-bold text-accent">
+                <label className="block text-xs font-semibold text-accent">
                   이메일 (고객 식별 · 비밀번호 수신){" "}
                   <span className="text-error">*</span>
                 </label>
@@ -1724,13 +1715,13 @@ export default function IonlabRefineryPage() {
                     placeholder="예: client@example.com"
                     value={clientEmail}
                     onChange={(e) => setClientEmail(e.target.value)}
-                    className="w-full rounded-none border border-accent-border bg-paper-3 py-3 pr-4 pl-10 text-sm text-ink placeholder:text-muted-2 focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                    className="w-full rounded-none border border-muted bg-paper-3 py-3 pr-4 pl-10 text-sm text-ink placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-ink-2">
+                <label className="block text-xs font-semibold text-ink-2">
                   연락처 (휴대폰 번호) <span className="text-error">*</span>
                 </label>
                 <div className="relative mt-1.5">
@@ -1740,13 +1731,13 @@ export default function IonlabRefineryPage() {
                     placeholder="예: 010-1234-5678"
                     value={clientPhone}
                     onChange={(e) => setClientPhone(e.target.value)}
-                    className="w-full rounded-none border border-rule bg-paper-3 py-3 pr-4 pl-10 text-sm text-ink placeholder:text-muted-2 focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                    className="w-full rounded-none border border-muted bg-paper-3 py-3 pr-4 pl-10 text-sm text-ink placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-ink-2">
+                <label className="block text-xs font-semibold text-ink-2">
                   의뢰인 성함 / 업체명 <span className="text-error">*</span>
                 </label>
                 <div className="relative mt-1.5">
@@ -1756,7 +1747,7 @@ export default function IonlabRefineryPage() {
                     placeholder="예: 홍길동 / 대성메탈"
                     value={clientName}
                     onChange={(e) => setClientName(e.target.value)}
-                    className="w-full rounded-none border border-rule bg-paper-3 py-3 pr-4 pl-10 text-sm text-ink placeholder:text-muted-2 focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                    className="w-full rounded-none border border-muted bg-paper-3 py-3 pr-4 pl-10 text-sm text-ink placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                   />
                 </div>
               </div>
@@ -1786,7 +1777,7 @@ export default function IonlabRefineryPage() {
             {/* 2. 모재 종류 / 정밀 중량(g) / 전처리 */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="block text-xs font-bold text-ink-2">
+                <label className="block text-xs font-semibold text-ink-2">
                   모재 종류 선택
                 </label>
                 <select
@@ -1796,7 +1787,7 @@ export default function IonlabRefineryPage() {
                     setFormTrack(next);
                     setFormPreprocess("none");
                   }}
-                  className="mt-1.5 w-full rounded-none border border-rule bg-paper-3 px-3.5 py-3 text-sm text-ink focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                  className="mt-1.5 w-full rounded-none border border-muted bg-paper-3 px-3.5 py-3 text-sm text-ink focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                 >
                   <option value="plating">
                     Track 1. 금도금 모재 (1일 · 오전 11시 접수분)
@@ -1806,7 +1797,7 @@ export default function IonlabRefineryPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-accent">
+                <label className="block text-xs font-semibold text-accent">
                   예상 의뢰 중량 (1,000g ~ 5,000g)
                 </label>
                 <div className="relative mt-1.5">
@@ -1824,16 +1815,16 @@ export default function IonlabRefineryPage() {
                         )
                       )
                     }
-                    className="w-full rounded-none border border-accent-border bg-paper-3 py-3 pr-24 pl-4 font-mono text-sm font-bold text-accent focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                    className="w-full rounded-none border border-muted bg-paper-3 py-3 pr-24 pl-4 font-mono text-sm font-semibold text-accent focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                   />
-                  <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-xs font-bold text-muted">
+                  <span className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-xs font-semibold text-muted">
                     g ({(formWeightGrams / 1000).toFixed(2)}kg)
                   </span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-ink-2">
+                <label className="block text-xs font-semibold text-ink-2">
                   전처리 여부
                 </label>
                 <select
@@ -1841,7 +1832,7 @@ export default function IonlabRefineryPage() {
                   onChange={(e) =>
                     setFormPreprocess(e.target.value as PreprocessOption)
                   }
-                  className="mt-1.5 w-full rounded-none border border-rule bg-paper-3 px-3.5 py-3 text-sm text-ink focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                  className="mt-1.5 w-full rounded-none border border-muted bg-paper-3 px-3.5 py-3 text-sm text-ink focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                 >
                   <option value="none">없음 (순수 탈거 모재)</option>
                   {formTrack === "plating" ? (
@@ -1859,7 +1850,7 @@ export default function IonlabRefineryPage() {
 
             {/* 3. 희망 정산 방식 */}
             <div>
-              <label className="block text-xs font-bold text-ink-2">
+              <label className="block text-xs font-semibold text-ink-2">
                 희망 정산 방식 (추출 완료 후 변경 가능)
               </label>
               <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1875,7 +1866,7 @@ export default function IonlabRefineryPage() {
                     className="h-4 w-4 text-accent focus:ring-accent"
                   />
                   <div>
-                    <div className="text-sm font-bold">
+                    <div className="text-sm font-semibold">
                       순금 실물 (Gold Button) 수령
                     </div>
                     <div className="text-xs opacity-80">
@@ -1896,7 +1887,7 @@ export default function IonlabRefineryPage() {
                     className="h-4 w-4 text-success focus:ring-success"
                   />
                   <div>
-                    <div className="text-sm font-bold">
+                    <div className="text-sm font-semibold">
                       종로 당일 시세 현금 정산 (즉시 입금)
                     </div>
                     <div className="text-xs opacity-80">
@@ -1916,14 +1907,14 @@ export default function IonlabRefineryPage() {
                       <Package className="h-4 w-4 text-accent" />
                       <span>순금 비드(Gold Button) 수령 방법 및 주소지 입력</span>
                     </span>
-                    <span className="rounded-none border border-accent-border bg-accent-soft px-2.5 py-0.5 text-[11px] font-bold text-accent">
+                    <span className="rounded-none border border-accent-border bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
                       카카오 우편번호 서비스 연동
                     </span>
                   </div>
 
                   <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                     <label
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-none border p-3 text-xs font-bold transition ${ deliveryMethod === "courier" ? "border-accent-border bg-accent-soft text-ink" : "border-rule-2 bg-paper-2 text-muted" }`}
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-none border p-3 text-xs font-semibold transition ${ deliveryMethod === "courier" ? "border-accent-border bg-accent-soft text-ink" : "border-rule-2 bg-paper-2 text-muted" }`}
                     >
                       <input
                         type="radio"
@@ -1939,7 +1930,7 @@ export default function IonlabRefineryPage() {
                     </label>
 
                     <label
-                      className={`flex cursor-pointer items-center gap-2.5 rounded-none border p-3 text-xs font-bold transition ${ deliveryMethod === "visit" ? "border-accent-border bg-accent-soft text-ink" : "border-rule-2 bg-paper-2 text-muted" }`}
+                      className={`flex cursor-pointer items-center gap-2.5 rounded-none border p-3 text-xs font-semibold transition ${ deliveryMethod === "visit" ? "border-accent-border bg-accent-soft text-ink" : "border-rule-2 bg-paper-2 text-muted" }`}
                     >
                       <input
                         type="radio"
@@ -1964,7 +1955,7 @@ export default function IonlabRefineryPage() {
                           value={zonecode}
                           placeholder="우편번호 (5자리)"
                           onClick={handleOpenKakaoPostcode}
-                          className="w-full cursor-pointer rounded-none border border-rule bg-paper-2 px-3.5 py-2.5 font-mono text-sm font-bold text-accent placeholder:font-sans placeholder:font-normal placeholder:text-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 sm:w-44"
+                          className="w-full cursor-pointer rounded-none border border-muted bg-paper-2 px-3.5 py-2.5 font-mono text-sm font-semibold text-accent placeholder:font-sans placeholder:font-normal placeholder:text-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 sm:w-44"
                         />
                         <button
                           type="button"
@@ -1982,7 +1973,7 @@ export default function IonlabRefineryPage() {
                         value={roadAddress}
                         placeholder="우편번호 검색 시 도로명/지번 기본주소가 자동 입력됩니다"
                         onClick={handleOpenKakaoPostcode}
-                        className="w-full cursor-pointer rounded-none border border-rule bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-2 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                        className="w-full cursor-pointer rounded-none border border-muted bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-2 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                       />
 
                       <input
@@ -1991,7 +1982,7 @@ export default function IonlabRefineryPage() {
                         value={detailAddress}
                         onChange={(e) => setDetailAddress(e.target.value)}
                         placeholder="상세주소 입력 (예: 208호, 동·호수·수령인 부서명 등) *"
-                        className="w-full rounded-none border border-rule bg-paper-3 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-2 focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                        className="w-full rounded-none border border-muted bg-paper-3 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                       />
                     </div>
                   ) : (
@@ -2021,7 +2012,7 @@ export default function IonlabRefineryPage() {
                         <span>[필수 1] 현금 정산 입금계좌 및 예금주 본인 일치 확인</span>
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-none border px-2.5 py-0.5 text-[11px] font-bold ${ isAccountHolderMatched ? "border-success-border bg-success-soft text-success" : "border-error-border bg-error-soft text-error" }`}
+                        className={`inline-flex items-center gap-1 rounded-none border px-2.5 py-0.5 text-xs font-semibold ${ isAccountHolderMatched ? "border-success-border bg-success-soft text-success" : "border-error-border bg-error-soft text-error" }`}
                       >
                         {isAccountHolderMatched ? (
                           <>
@@ -2039,13 +2030,13 @@ export default function IonlabRefineryPage() {
 
                     <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <div>
-                        <label className="block text-[11px] font-bold text-muted">
+                        <label className="block text-xs font-semibold text-muted">
                           입금 은행 선택 <span className="text-error">*</span>
                         </label>
                         <select
                           value={bankName}
                           onChange={(e) => setBankName(e.target.value)}
-                          className="mt-1 w-full rounded-none border border-rule bg-paper-2 px-3 py-2.5 text-sm text-ink focus:border-success-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                          className="mt-1 w-full rounded-none border border-muted bg-paper-2 px-3 py-2.5 text-sm text-ink focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                         >
                           {KOREAN_BANKS.map((bank) => (
                             <option key={bank} value={bank}>
@@ -2056,7 +2047,7 @@ export default function IonlabRefineryPage() {
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-muted">
+                        <label className="block text-xs font-semibold text-muted">
                           계좌번호 (&apos;-&apos; 포함 또는 숫자만){" "}
                           <span className="text-error">*</span>
                         </label>
@@ -2065,12 +2056,12 @@ export default function IonlabRefineryPage() {
                           value={bankAccount}
                           onChange={(e) => setBankAccount(e.target.value)}
                           placeholder="예: 123-456-789012"
-                          className="mt-1 w-full rounded-none border border-rule bg-paper-2 px-3.5 py-2.5 font-mono text-sm text-ink placeholder:font-sans placeholder:text-muted-2 focus:border-success-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                          className="mt-1 w-full rounded-none border border-muted bg-paper-2 px-3.5 py-2.5 font-mono text-sm text-ink placeholder:font-sans placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold text-muted">
+                        <label className="block text-xs font-semibold text-muted">
                           예금주명 (의뢰인 성함/업체명과 동일){" "}
                           <span className="text-error">*</span>
                         </label>
@@ -2082,7 +2073,7 @@ export default function IonlabRefineryPage() {
                             setAccountHolder(e.target.value);
                           }}
                           placeholder="예: 홍길동 / 대성메탈"
-                          className={`mt-1 w-full rounded-none border bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-2 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${ accountHolder.trim() && isAccountHolderMatched ? "border-success-border" : "border-error-border" }`}
+                          className={`mt-1 w-full rounded-none border bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-muted-2 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 ${ accountHolder.trim() && isAccountHolderMatched ? "border-muted" : "border-error-border" }`}
                         />
                       </div>
                     </div>
@@ -2123,7 +2114,7 @@ export default function IonlabRefineryPage() {
                         <Scale className="h-4 w-4 text-accent" />
                         <span>[필수 2] (주)이온랩 법인 출금 세법 안내 및 세금공제 확인</span>
                       </span>
-                      <span className="rounded-none border border-accent-border bg-accent-soft px-2.5 py-0.5 text-[11px] font-bold text-accent">
+                      <span className="rounded-none border border-accent-border bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
                         소득세법 제127조 · 법인세법 지출증빙 준수
                       </span>
                     </div>
@@ -2152,16 +2143,16 @@ export default function IonlabRefineryPage() {
                           className="mt-0.5 h-4 w-4 text-success"
                         />
                         <div className="flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-1 font-bold">
+                          <div className="flex flex-wrap items-center justify-between gap-1 font-semibold">
                             <span>
                               ① 개인 의뢰인 (표준) — 사업소득 3.3% 원천징수 세액
                               공제 후 송금
                             </span>
-                            <span className="rounded bg-accent-soft px-2 py-0.5 font-mono text-[11px] text-accent">
+                            <span className="rounded bg-accent-soft px-2 py-0.5 font-mono text-xs text-accent">
                               3.3% 공제 (소득세 3% + 지방소득세 0.3%)
                             </span>
                           </div>
-                          <p className="mt-1 text-[11px] text-ink-2">
+                          <p className="mt-1 text-xs text-ink-2">
                             반복적 스크랩 수집·위탁 정산 시 소득세법 제127조에
                             따라 정산 수익금의 3.3%를 원천징수 공제하여 국세청에
                             신고·납부하고, 세후 차액을 즉시 송금합니다.
@@ -2183,16 +2174,16 @@ export default function IonlabRefineryPage() {
                           className="mt-0.5 h-4 w-4 text-success"
                         />
                         <div className="flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-1 font-bold">
+                          <div className="flex flex-wrap items-center justify-between gap-1 font-semibold">
                             <span>
                               ② 개인 비사업자 (일시적 보유 스크랩 처분) —
                               지출증빙(매입확인서·신분증) 확인 후 무공제 송금
                             </span>
-                            <span className="rounded bg-accent-2-soft px-2 py-0.5 font-mono text-[11px] text-accent-2">
+                            <span className="rounded bg-accent-2-soft px-2 py-0.5 font-mono text-xs text-accent-2">
                               세액공제 0% (신분증·매입확인서 필수)
                             </span>
                           </div>
-                          <p className="mt-1 text-[11px] text-ink-2">
+                          <p className="mt-1 text-xs text-ink-2">
                             영리 목적의 계속·반복성이 없는 일시적 개인 소장 부품
                             처분인 경우 과세대상에서 제외되나, 법인세법상
                             지출증빙(송금명세서 및 주민등록번호 기입 매입확인서)
@@ -2213,16 +2204,16 @@ export default function IonlabRefineryPage() {
                           className="mt-0.5 h-4 w-4 text-success"
                         />
                         <div className="flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-1 font-bold">
+                          <div className="flex flex-wrap items-center justify-between gap-1 font-semibold">
                             <span>
                               ③ 사업자 (개인/법인사업자) — 전자세금계산서 발행 및
                               매입자납부특례 정산
                             </span>
-                            <span className="rounded bg-success-soft px-2 py-0.5 font-mono text-[11px] text-success">
+                            <span className="rounded bg-success-soft px-2 py-0.5 font-mono text-xs text-success">
                               원천징수 없음 (세금계산서 발행)
                             </span>
                           </div>
-                          <p className="mt-1 text-[11px] text-ink-2">
+                          <p className="mt-1 text-xs text-ink-2">
                             사업자등록증 보유 업체로, 전자세금계산서 발행(또는
                             조세특례제한법 제106조의9 금 스크랩 매입자납부특례
                             전용계좌 정산) 방식으로 처리합니다.
@@ -2233,7 +2224,7 @@ export default function IonlabRefineryPage() {
 
                     {taxOption === "business_invoice" ? (
                       <div className="mt-3">
-                        <label className="block text-[11px] font-bold text-accent">
+                        <label className="block text-xs font-semibold text-accent">
                           사업자등록번호 입력{" "}
                           <span className="text-error">*</span>
                         </label>
@@ -2242,7 +2233,7 @@ export default function IonlabRefineryPage() {
                           value={businessNumber}
                           onChange={(e) => setBusinessNumber(e.target.value)}
                           placeholder="예: 272-87-04029"
-                          className="mt-1 w-full rounded-none border border-accent-border bg-paper-2 px-3.5 py-2.5 font-mono text-sm text-ink placeholder:font-sans placeholder:text-muted-2 focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 sm:w-72"
+                          className="mt-1 w-full rounded-none border border-muted bg-paper-2 px-3.5 py-2.5 font-mono text-sm text-ink placeholder:font-sans placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 sm:w-72"
                         />
                       </div>
                     ) : (
@@ -2252,11 +2243,11 @@ export default function IonlabRefineryPage() {
                             <ShieldCheck className="h-4 w-4 text-accent-2" />
                             <span>세무사 원천징수(지급명세서) 신고용 본인확인 안내</span>
                           </span>
-                          <span className="rounded bg-accent-2-soft px-2 py-0.5 text-[10px] font-bold text-accent-2">
+                          <span className="rounded bg-accent-2-soft px-2 py-0.5 text-xs font-semibold text-accent-2">
                             소득세법 제164조 지급명세서 제출 의무
                           </span>
                         </div>
-                        <p className="mt-1 text-[11px] leading-relaxed text-ink-2">
+                        <p className="mt-1 text-xs leading-relaxed text-ink-2">
                           법인에서 개인에게 3.3% 원천징수 후 송금(또는 비사업자
                           매입 지출증빙 처리)할 때, 담당 세무사가 국세청에
                           원천징수이행상황신고서 및 지급명세서를 제출하려면{" "}
@@ -2270,7 +2261,7 @@ export default function IonlabRefineryPage() {
 
                         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12">
                           <div className="sm:col-span-4">
-                            <label className="block text-[11px] font-bold text-ink-2">
+                            <label className="block text-xs font-semibold text-ink-2">
                               생년월일 6자리 (주민번호 앞자리)
                             </label>
                             <input
@@ -2283,17 +2274,17 @@ export default function IonlabRefineryPage() {
                                 )
                               }
                               placeholder="예: 800101"
-                              className="mt-1 w-full rounded-none border border-rule bg-paper-3 px-3 py-2 font-mono text-sm font-bold text-accent-2 placeholder:font-sans placeholder:font-normal placeholder:text-muted-2 focus:border-accent-2-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                              className="mt-1 w-full rounded-none border border-muted bg-paper-3 px-3 py-2 font-mono text-sm font-semibold text-accent-2 placeholder:font-sans placeholder:font-normal placeholder:text-muted-2 focus:border-accent-2-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
                             />
                           </div>
 
                           <div className="sm:col-span-8">
-                            <label className="block text-[11px] font-bold text-ink-2">
+                            <label className="block text-xs font-semibold text-ink-2">
                               세무 신고용 신분증 사본 제출 방식 선택
                             </label>
                             <div className="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
                               <label
-                                className={`flex cursor-pointer items-center gap-2 rounded-none border px-3 py-2 text-[11px] font-bold transition ${ idCardDeliveryMethod === "send_before_payout" ? "border-accent-2-border bg-accent-2-soft text-ink" : "border-rule-2 bg-paper-3 text-muted" }`}
+                                className={`flex cursor-pointer items-center gap-2 rounded-none border px-3 py-2 text-xs font-semibold transition ${ idCardDeliveryMethod === "send_before_payout" ? "border-accent-2-border bg-accent-2-soft text-ink" : "border-rule-2 bg-paper-3 text-muted" }`}
                               >
                                 <input
                                   type="radio"
@@ -2316,7 +2307,7 @@ export default function IonlabRefineryPage() {
                               </label>
 
                               <label
-                                className={`flex cursor-pointer items-center gap-2 rounded-none border px-3 py-2 text-[11px] font-bold transition ${ idCardDeliveryMethod === "upload_now" ? "border-accent-2-border bg-accent-2-soft text-ink" : "border-rule-2 bg-paper-3 text-muted" }`}
+                                className={`flex cursor-pointer items-center gap-2 rounded-none border px-3 py-2 text-xs font-semibold transition ${ idCardDeliveryMethod === "upload_now" ? "border-accent-2-border bg-accent-2-soft text-ink" : "border-rule-2 bg-paper-3 text-muted" }`}
                               >
                                 <input
                                   type="radio"
@@ -2338,7 +2329,7 @@ export default function IonlabRefineryPage() {
                         {idCardDeliveryMethod === "upload_now" && (
                           <div className="mt-3 rounded-none border border-dashed border-accent-2-border bg-paper-3 p-3">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-accent-2">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-2">
                                 <Lock className="h-3.5 w-3.5 shrink-0 text-accent-2" />
                                 <span>
                                   신분증 사본(주민등록증·운전면허증) 이미지 첨부
@@ -2354,10 +2345,10 @@ export default function IonlabRefineryPage() {
                                 const f = e.target.files?.[0] || null;
                                 setIdCardFile(f);
                               }}
-                              className="mt-2 block w-full text-xs text-ink-2 file:mr-3 file:rounded-none file:border-0 file:bg-accent-2-soft file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-accent-2 hover:file:bg-accent-2-soft"
+                              className="mt-2 block w-full text-xs text-ink-2 file:mr-3 file:rounded-none file:border-0 file:bg-accent-2-soft file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-2 hover:file:bg-accent-2-soft"
                             />
                             {idCardFile && (
-                              <div className="mt-1.5 flex items-center justify-between rounded-none bg-accent-2-soft px-2.5 py-1 text-[11px] text-accent-2">
+                              <div className="mt-1.5 flex items-center justify-between rounded-none bg-accent-2-soft px-2.5 py-1 text-xs text-accent-2">
                                 <span className="inline-flex items-center gap-1.5">
                                   <CheckCircle2 className="h-3.5 w-3.5 text-accent-2" />
                                   <span>
@@ -2369,7 +2360,7 @@ export default function IonlabRefineryPage() {
                                 <button
                                   type="button"
                                   onClick={() => setIdCardFile(null)}
-                                  className="font-bold text-error hover:text-error"
+                                  className="font-semibold text-error hover:text-error"
                                 >
                                   삭제
                                 </button>
@@ -2383,23 +2374,23 @@ export default function IonlabRefineryPage() {
                     {/* 실시간 원천징수 공제액 & 세후 실입금액 요약 박스 */}
                     <div className="mt-3 grid grid-cols-1 gap-2 rounded-none border border-success-border bg-success-soft p-3.5 text-xs sm:grid-cols-3">
                       <div>
-                        <span className="text-[11px] text-muted">
+                        <span className="text-xs text-muted">
                           세전 예상 금 매입가액 (KRX 97.5%)
                         </span>
-                        <p className="mt-0.5 font-mono text-sm font-bold text-ink">
+                        <p className="mt-0.5 font-mono text-sm font-semibold text-ink">
                           ₩{formatKRW(formEstimate.cashGoldValue)}
                         </p>
                       </div>
                       <div>
-                        <span className="text-[11px] text-muted">
+                        <span className="text-xs text-muted">
                           원천징수 공제 (예상 {formTaxBreakdown.withholdingRatePercent}%)
                         </span>
-                        <p className="mt-0.5 font-mono text-sm font-bold text-accent">
+                        <p className="mt-0.5 font-mono text-sm font-semibold text-accent">
                           -₩{formatKRW(formTaxBreakdown.withholdingTaxAmount)}
                         </p>
                       </div>
                       <div>
-                        <span className="text-[11px] font-bold text-success">
+                        <span className="text-xs font-semibold text-success">
                           세후 예상 실송금액
                         </span>
                         <p className="mt-0.5 font-mono text-base font-semibold text-success">
@@ -2408,7 +2399,7 @@ export default function IonlabRefineryPage() {
                       </div>
                     </div>
 
-                    <div className="mt-2.5 flex items-start gap-2 rounded-none border border-accent-border bg-accent-soft p-2.5 text-[11px] text-accent leading-relaxed">
+                    <div className="mt-2.5 flex items-start gap-2 rounded-none border border-accent-border bg-accent-soft p-2.5 text-xs text-accent leading-relaxed">
                       <Scale className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                       <span>
                         <strong>정산 금액 확정 기준 및 매입시세 안내:</strong> 상기 정산 금액은 접수 시점의 모재 예상치 기준 가계산된 시뮬레이션 금액입니다. <strong>실제 최종 정산 송금액은 STEP 03 공정 완료 후 정밀 전자저울로 실측된 실제 추출 순금량(g)과 정산 완료 당일의 [정련소 순금비드 매입 시세(KRX 공인 기준가의 97.5%)]를 적용하여 최종 확정</strong>되어 계좌로 송금됩니다. (※ STEP 01에서 선입금하신 작업비는 이중 차감하지 않고, 추출된 순금 매입대금 전액을 송금해 드립니다.)
@@ -2435,7 +2426,7 @@ export default function IonlabRefineryPage() {
 
             {/* 4. 특이사항 및 99.9% 별도 상담 요청 메모 */}
             <div>
-              <label className="block text-xs font-bold text-ink-2">
+              <label className="block text-xs font-semibold text-ink-2">
                 특이사항 메모 (99.9% 고순도 정제 별도 상담 희망 시 기재)
               </label>
               <input
@@ -2443,14 +2434,14 @@ export default function IonlabRefineryPage() {
                 value={memo}
                 onChange={(e) => setMemo(e.target.value)}
                 placeholder="예: 우체국 택배 발송 예정 / 99.9% 정제 별도 상담 희망 등"
-                className="mt-1.5 w-full rounded-none border border-rule bg-paper-3 px-4 py-3 text-sm text-ink placeholder:text-muted-2 focus:border-accent-border focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
+                className="mt-1.5 w-full rounded-none border border-muted bg-paper-3 px-4 py-3 text-sm text-ink placeholder:text-muted-2 focus:border-muted focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2"
               />
             </div>
 
             {/* 5. 모재 상태 사진 첨부 */}
             <div>
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-ink-2">
+                <label className="block text-xs font-semibold text-ink-2">
                   모재 상태 사진 첨부 (선택, 최대 3장 · 스마트폰 촬영 즉시 업로드)
                 </label>
                 <span className="text-xs text-muted">
@@ -2473,7 +2464,7 @@ export default function IonlabRefineryPage() {
                   className={`flex cursor-pointer flex-col items-center justify-center rounded-none border-2 border-dashed p-6 text-center transition ${ uploadedPhotos.length >= 3 ? "pointer-events-none border-rule-2 bg-paper-3 opacity-50" : "border-rule bg-paper-3 hover:border-accent-border hover:bg-paper-3" }`}
                 >
                   <Upload className="h-7 w-7 text-accent" />
-                  <span className="mt-2 text-sm font-bold text-ink-2">
+                  <span className="mt-2 text-sm font-semibold text-ink-2">
                     스마트폰 카메라 촬영 또는 모재 사진 업로드
                   </span>
                   <span className="mt-1 text-xs text-muted">
@@ -2502,7 +2493,7 @@ export default function IonlabRefineryPage() {
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
-                      <div className="truncate px-2 py-1 text-[11px] text-ink-2">
+                      <div className="truncate px-2 py-1 text-xs text-ink-2">
                         {photo.name}
                       </div>
                     </div>
@@ -2595,7 +2586,7 @@ export default function IonlabRefineryPage() {
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="faq-heading"
-              className="mx-auto text-2xl font-medium text-ink sm:text-3xl"
+              className="mx-auto text-2xl font-medium text-ink sm:text-4xl lg:text-[length:var(--text-section)]"
             >
               자주 묻는 질문 (소량 금 추출 · 위탁 정련 가이드)
             </h2>
@@ -2614,7 +2605,7 @@ export default function IonlabRefineryPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-none bg-accent-soft px-2.5 py-0.5 text-[11px] font-medium text-accent">
+                    <span className="rounded-none bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
                       Q{idx + 1}. {item.category}
                     </span>
                   </div>
@@ -2669,24 +2660,25 @@ export default function IonlabRefineryPage() {
                     href="https://scan.techplay.blog"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent-2 underline hover:text-accent-2"
+                    className="whitespace-nowrap text-accent-2 underline hover:text-accent-2"
                   >
-                    AI 무료 사전판독 스캐너 (scan.techplay.blog)
-                  </a>
+                    AI 무료 사전판독
+                  </a>{" "}
+                  (scan.techplay.blog)
                 </p>
               </address>
             </div>
 
             <div className="rounded-none border border-rule bg-paper-2 p-4">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 font-bold text-ink-2">
+                <div className="flex items-center gap-1.5 font-semibold text-ink-2">
                   <Lock className="h-4 w-4 text-accent" />
                   <span>컴플라이언스 및 안전 운영 고지</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setAdminOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-none border border-rule bg-paper-3 px-2.5 py-1 text-[11px] font-bold text-muted transition hover:border-accent-border hover:text-accent"
+                  className="inline-flex items-center gap-1 rounded-none border border-rule bg-paper-3 px-2.5 py-1 text-xs font-semibold text-muted transition hover:border-accent-border hover:text-accent"
                 >
                   <Settings className="h-3 w-3" />
                   <span>정련팀 관리자 콘솔</span>
@@ -2714,7 +2706,7 @@ export default function IonlabRefineryPage() {
           <button
             type="button"
             onClick={scrollToSimulator}
-            className="flex items-center justify-center gap-1.5 rounded-none border border-rule bg-paper-2 py-2.5 text-xs font-bold text-ink-2"
+            className="flex items-center justify-center gap-1.5 rounded-none border border-rule bg-paper-2 py-2.5 text-xs font-semibold text-ink-2"
           >
             <Calculator className="h-3.5 w-3.5 text-accent" />
             <span>수익계산기</span>
@@ -2725,7 +2717,7 @@ export default function IonlabRefineryPage() {
               setTrackerInitial({ email: "", phone: "", password: "" });
               setTrackerOpen(true);
             }}
-            className="flex items-center justify-center gap-1.5 rounded-none border border-success-border bg-success-soft py-2.5 text-xs font-bold text-success"
+            className="flex items-center justify-center gap-1.5 rounded-none border border-success-border bg-success-soft py-2.5 text-xs font-semibold text-success"
           >
             <Search className="h-3.5 w-3.5" />
             <span>로그·누적량</span>
