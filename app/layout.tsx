@@ -111,6 +111,29 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
+          rel="preconnect"
+          href="https://api.fontshare.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.googleapis.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+        />
+        <link
           rel="stylesheet"
           as="style"
           crossOrigin="anonymous"
@@ -123,7 +146,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#0B0F17] text-slate-100 antialiased">
+      <body className="bg-paper text-ink antialiased">
         {children}
       </body>
     </html>
