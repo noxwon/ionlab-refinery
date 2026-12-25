@@ -4,7 +4,6 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import {
   ShieldCheck,
   Sparkles,
-  Clock,
   Scale,
   Cpu,
   Layers,
@@ -750,17 +749,15 @@ export default function IonlabRefineryPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl text-left">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#0A0C10]/80 px-4 py-1.5 text-xs font-semibold text-[#F2D98D] backdrop-blur-md sm:text-sm">
+            <div className="beam-border mb-6 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#0A0C10]/75 px-4 py-1.5 text-xs font-semibold text-[#F2D98D] backdrop-blur-md sm:text-sm">
               <BadgeCheck className="h-4 w-4 text-[#D4AF37]" />
               <span>특허출원 제10-2026-0182129호 기반 정밀 습식 정련</span>
             </div>
 
-            <h1 className="text-3xl font-extrabold leading-[1.18] tracking-tight text-white sm:text-5xl lg:text-[54px]">
+            <h1 className="text-3xl font-extrabold leading-[1.16] tracking-tight text-white sm:text-5xl lg:text-[56px]">
               1kg 소량 모재부터
-              <br />
-              1인 1배치로 단독 정련합니다.
               <span className="luxury-gold-text mt-2 block">
-                단계별 실측 기록을 공개하고 순금을 회수합니다.
+                1인 1배치로 단독 정련
               </span>
             </h1>
 
@@ -772,7 +769,7 @@ export default function IonlabRefineryPage() {
               </span>
             </p>
 
-            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={scrollToSimulator}
@@ -787,7 +784,7 @@ export default function IonlabRefineryPage() {
                   setTrackerInitial({ email: "", phone: "", password: "" });
                   setTrackerOpen(true);
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B0D12]/80 px-6 py-4 text-sm font-semibold text-zinc-100 backdrop-blur-md transition hover:border-[#D4AF37]/50 hover:text-[#F2D98D] sm:text-base"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B0D12]/65 px-6 py-4 text-sm font-semibold text-zinc-100 backdrop-blur-md transition hover:border-[#D4AF37]/50 hover:text-[#F2D98D] sm:text-base"
               >
                 <Search className="h-4 w-4 text-[#D4AF37]" />
                 <span>내 작업 로그 · 누적 금 추출량 조회</span>
@@ -795,29 +792,29 @@ export default function IonlabRefineryPage() {
             </div>
           </div>
 
-          {/* 3대 핵심 신뢰 지표 브러시드 메탈 카드 */}
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
-            <div className="luxury-card group rounded-2xl p-6 backdrop-blur-md">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#E8C96D]">
-                <Scale className="h-5 w-5" />
-              </div>
+          {/* 3대 핵심 신뢰 지표 (반투명 스모크 글래스 · 아이콘 제거 · 넉넉한 여백) */}
+          <div className="mt-16 grid grid-cols-1 gap-5 sm:mt-20 sm:grid-cols-3 sm:gap-7">
+            <div
+              className="luxury-glass-card beam-border-subtle rounded-2xl p-7 sm:p-8"
+              style={{ "--beam-delay": "0s" } as React.CSSProperties}
+            >
               <h3 className="text-lg font-bold text-white">
                 최소 1kg (1,000g)부터 작업 가능
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300/90">
                 대형 제련소가 받지 않는 1kg~5kg 소량 고품위 모재도 1인 1배치(Batch)
                 단독 공정으로 다른 물량과 섞지 않고 추출합니다.
               </p>
             </div>
 
-            <div className="luxury-card group rounded-2xl p-6 backdrop-blur-md">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-zinc-200">
-                <Clock className="h-5 w-5" />
-              </div>
+            <div
+              className="luxury-glass-card beam-border-subtle rounded-2xl p-7 sm:p-8"
+              style={{ "--beam-delay": "-3s" } as React.CSSProperties}
+            >
               <h3 className="text-lg font-bold text-white">
                 금도금 1일 · IC칩 2일 빠른 정산
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300/90">
                 금도금 모재는{" "}
                 <strong className="text-[#F2D98D]">
                   당일 오전 11시까지 접수·입고된 건에 한해 1일 안에 끝냅니다
@@ -826,14 +823,14 @@ export default function IonlabRefineryPage() {
               </p>
             </div>
 
-            <div className="luxury-card group rounded-2xl p-6 backdrop-blur-md">
-              <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-                <Award className="h-5 w-5" />
-              </div>
+            <div
+              className="luxury-glass-card beam-border-subtle rounded-2xl p-7 sm:p-8"
+              style={{ "--beam-delay": "-6s" } as React.CSSProperties}
+            >
               <h3 className="text-lg font-bold text-white">
                 고객별 누적 추출 이력 계속 관리
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-3 text-sm leading-relaxed text-zinc-300/90">
                 첫 의뢰 때 등록한 이메일·전화번호로 다시 접수하면 지난 주문 내역과{" "}
                 <strong className="text-emerald-300">누적 금 추출량(g)</strong>을
                 바로 볼 수 있습니다.
@@ -866,7 +863,10 @@ export default function IonlabRefineryPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Track 1 */}
-            <div className="luxury-card group flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div
+              className="luxury-card beam-border-subtle group flex flex-col justify-between overflow-hidden rounded-3xl"
+              style={{ "--beam-delay": "-1s" } as React.CSSProperties}
+            >
               <div>
                 <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#080A0E]">
                   <img
@@ -915,7 +915,10 @@ export default function IonlabRefineryPage() {
             </div>
 
             {/* Track 2 */}
-            <div className="luxury-card group flex flex-col justify-between overflow-hidden rounded-3xl">
+            <div
+              className="luxury-card beam-border-subtle group flex flex-col justify-between overflow-hidden rounded-3xl"
+              style={{ "--beam-delay": "-4s" } as React.CSSProperties}
+            >
               <div>
                 <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#080A0E]">
                   <img
@@ -963,7 +966,10 @@ export default function IonlabRefineryPage() {
             </div>
 
             {/* 입고 불가 */}
-            <div className="luxury-card group flex flex-col justify-between overflow-hidden rounded-3xl border-rose-500/25">
+            <div
+              className="luxury-card beam-border-subtle group flex flex-col justify-between overflow-hidden rounded-3xl border-rose-500/25"
+              style={{ "--beam-delay": "-7s" } as React.CSSProperties}
+            >
               <div>
                 <div className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-[#080A0E]">
                   <div
@@ -1043,7 +1049,10 @@ export default function IonlabRefineryPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Track 1 요금 카드 */}
-            <div className="luxury-card rounded-3xl border-emerald-500/25 p-6 shadow-xl sm:p-8">
+            <div
+              className="luxury-card beam-border rounded-3xl border-emerald-500/25 p-6 shadow-xl sm:p-8"
+              style={{ "--beam-delay": "0s" } as React.CSSProperties}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-5">
                 <div>
                   <span className="text-xs font-extrabold text-emerald-400">
@@ -1125,7 +1134,10 @@ export default function IonlabRefineryPage() {
             </div>
 
             {/* Track 2 요금 카드 */}
-            <div className="luxury-card rounded-3xl border-[#D4AF37]/30 p-6 shadow-xl sm:p-8">
+            <div
+              className="luxury-card beam-border rounded-3xl border-[#D4AF37]/30 p-6 shadow-xl sm:p-8"
+              style={{ "--beam-delay": "-3.5s" } as React.CSSProperties}
+            >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-5">
                 <div>
                   <span className="text-xs font-extrabold text-cyan-400">
@@ -1247,7 +1259,10 @@ export default function IonlabRefineryPage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* 좌측 컨트롤 패널 */}
-            <div className="space-y-6 luxury-card rounded-3xl p-5 shadow-2xl sm:p-8 lg:col-span-7">
+            <div
+              className="luxury-card beam-border space-y-6 rounded-3xl p-5 shadow-2xl sm:p-8 lg:col-span-7"
+              style={{ "--beam-delay": "-1s" } as React.CSSProperties}
+            >
               {/* 1. 트랙 선택 */}
               <div>
                 <label className="block text-xs font-extrabold tracking-wider text-zinc-400 uppercase">
@@ -1582,7 +1597,10 @@ export default function IonlabRefineryPage() {
             </div>
 
             {/* 우측 실시간 계산 결과 */}
-            <div className="flex flex-col justify-between rounded-3xl border border-[#D4AF37]/40 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 p-6 shadow-2xl sm:p-8 lg:col-span-5">
+            <div
+              className="luxury-card beam-border flex flex-col justify-between rounded-3xl border-[#D4AF37]/35 p-6 shadow-2xl sm:p-8 lg:col-span-5"
+              style={{ "--beam-delay": "-4.5s" } as React.CSSProperties}
+            >
               <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
@@ -1740,7 +1758,7 @@ export default function IonlabRefineryPage() {
           </div>
 
           {/* 키 비주얼 B: 정밀 습식 정련 랩 유리 반응조 시네마틱 배너 */}
-          <div className="luxury-card relative mt-10 overflow-hidden rounded-3xl">
+          <div className="luxury-card beam-border relative mt-10 overflow-hidden rounded-3xl">
             <div className="relative h-64 w-full sm:h-80 lg:h-96">
               <img
                 src="/images/lab-wet-refining.jpg"
@@ -1767,7 +1785,10 @@ export default function IonlabRefineryPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="luxury-card rounded-3xl p-6">
+            <div
+              className="luxury-card beam-border-subtle rounded-3xl p-6"
+              style={{ "--beam-delay": "0s" } as React.CSSProperties}
+            >
               <div className="flex items-center justify-between">
                 <span className="rounded-lg bg-cyan-500/15 px-2.5 py-1 text-xs font-extrabold text-cyan-300">
                   STEP 01
@@ -1784,7 +1805,10 @@ export default function IonlabRefineryPage() {
               </p>
             </div>
 
-            <div className="luxury-card rounded-3xl p-6">
+            <div
+              className="luxury-card beam-border-subtle rounded-3xl p-6"
+              style={{ "--beam-delay": "-2s" } as React.CSSProperties}
+            >
               <div className="flex items-center justify-between">
                 <span className="rounded-lg bg-[#D4AF37]/15 px-2.5 py-1 text-xs font-extrabold text-[#F2D98D]">
                   STEP 02
@@ -1800,7 +1824,10 @@ export default function IonlabRefineryPage() {
               </p>
             </div>
 
-            <div className="luxury-card rounded-3xl p-6">
+            <div
+              className="luxury-card beam-border-subtle rounded-3xl p-6"
+              style={{ "--beam-delay": "-4s" } as React.CSSProperties}
+            >
               <div className="flex items-center justify-between">
                 <span className="rounded-lg bg-[#D4AF37]/15 px-2.5 py-1 text-xs font-extrabold text-[#F2D98D]">
                   STEP 03
@@ -1816,7 +1843,10 @@ export default function IonlabRefineryPage() {
               </p>
             </div>
 
-            <div className="luxury-card rounded-3xl p-6">
+            <div
+              className="luxury-card beam-border-subtle rounded-3xl p-6"
+              style={{ "--beam-delay": "-6s" } as React.CSSProperties}
+            >
               <div className="flex items-center justify-between">
                 <span className="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-extrabold text-emerald-300">
                   STEP 04
@@ -1866,7 +1896,7 @@ export default function IonlabRefineryPage() {
 
           <form
             onSubmit={handleOrderSubmit}
-            className="mt-10 space-y-6 luxury-card rounded-3xl p-5 shadow-2xl sm:p-8"
+            className="luxury-card beam-border mt-10 space-y-6 rounded-3xl p-5 shadow-2xl sm:p-8"
           >
             {/* 1. 의뢰인 기본 정보 (이메일 + 연락처 + 성함) */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -2884,9 +2914,55 @@ export default function IonlabRefineryPage() {
                   </a>
                 </p>
               </address>
+
+              {/* 공식 소셜 채널 */}
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <a
+                  href="https://www.youtube.com/@techplayblog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube @techplayblog"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-[#D4AF37]/50 hover:text-[#F2D98D]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="h-4 w-4 text-[#E8C96D]"
+                  >
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                  <span>YouTube</span>
+                  <span className="text-zinc-500">@techplayblog</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/ionlab2024"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram @ionlab2024"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:border-[#D4AF37]/50 hover:text-[#F2D98D]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="h-4 w-4 text-[#E8C96D]"
+                  >
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                  <span className="text-zinc-500">@ionlab2024</span>
+                </a>
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#0B0D12] p-4">
+            <div className="beam-border-subtle rounded-2xl border border-white/10 bg-[#0B0D12] p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5 font-bold text-zinc-300">
                   <Lock className="h-4 w-4 text-[#E8C96D]" />

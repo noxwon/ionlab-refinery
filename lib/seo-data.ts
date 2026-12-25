@@ -110,6 +110,10 @@ export const SEO_JSON_LD = {
       description: SEO_DESCRIPTION,
       telephone: "+82-10-5798-0188",
       email: "techplay.blog@gmail.com",
+      sameAs: [
+        "https://www.youtube.com/@techplayblog",
+        "https://www.instagram.com/ionlab2024",
+      ],
       priceRange: "₩130,000 - ₩500,000",
       taxID: "272-87-04029",
       founder: {
