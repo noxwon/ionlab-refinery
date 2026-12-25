@@ -32,6 +32,27 @@ export interface Env {
   ALIGO_SENDER_KEY?: string;
   ALIGO_SENDER_PHONE?: string;
   ALIGO_PROXY_URL?: string;
+  PHONE_OTP_ENABLED?: string;
+}
+
+function isPhoneOtpEnabled(env: Env): boolean {
+  return String(env.PHONE_OTP_ENABLED || "false").trim().toLowerCase() === "true";
+}
+
+function generateNumericOtp(length = 6): string {
+  const bytes = new Uint8Array(length);
+  crypto.getRandomValues(bytes);
+  let out = "";
+  for (let i = 0; i < length; i++) {
+    out += String(bytes[i] % 10);
+  }
+  return out;
+}
+
+function generateHexToken(byteLen = 16): string {
+  const bytes = new Uint8Array(byteLen);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function getAligoConfigFromEnv(env: Env): AligoEnvConfig {
@@ -379,6 +400,34 @@ async function ensureTables(db: D1Database) {
       // 이미 존재하는 컬럼이면 무시
     }
   }
+
+  // 휴대전화 본인확인 OTP 인증 테이블 (UQ_0189)
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS phone_verifications (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        phone TEXT NOT NULL,
+        code TEXT NOT NULL,
+        ip TEXT NOT NULL DEFAULT '',
+        attempts INTEGER NOT NULL DEFAULT 0,
+        verified INTEGER NOT NULL DEFAULT 0,
+        verify_token TEXT DEFAULT NULL,
+        token_used INTEGER NOT NULL DEFAULT 0,
+        expires_at INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      )`
+    )
+    .run();
+  await db
+    .prepare(
+      `CREATE INDEX IF NOT EXISTS idx_phone_verif_phone_created ON phone_verifications(phone, created_at DESC)`
+    )
+    .run();
+  await db
+    .prepare(
+      `CREATE INDEX IF NOT EXISTS idx_phone_verif_token ON phone_verifications(verify_token)`
+    )
+    .run();
 }
 
 export default {
@@ -393,6 +442,302 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
+    }
+
+    // ------------------------------------------------------------------------
+    // 0. 휴대전화 본인확인 OTP API (UQ_0189 · 스팸 방지)
+    // ------------------------------------------------------------------------
+    if (url.pathname === "/api/verify-phone/config" && request.method === "GET") {
+      return new Response(
+        JSON.stringify({
+          ok: true,
+          enabled: isPhoneOtpEnabled(env),
+          tplCode: "UQ_0189",
+        }),
+        {
+          status: 200,
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store",
+            ...cors,
+          },
+        }
+      );
+    }
+
+    if (url.pathname === "/api/verify-phone/send" && request.method === "POST") {
+      try {
+        const body = (await request.json().catch(() => ({}))) as {
+          phone?: string;
+          adminPin?: string;
+        };
+        const isAdminTest = isValidAdminPin(body.adminPin || "", env.ADMIN_PIN);
+        if (!isPhoneOtpEnabled(env) && !isAdminTest) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error:
+                "휴대전화 인증 알림톡(UQ_0189)이 현재 검수 대기 중으로 비활성화 상태입니다.",
+            }),
+            { status: 503, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        const phoneNorm = normalizePhone(body.phone || "");
+        if (!/^01[016789]\d{7,8}$/.test(phoneNorm)) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error: "올바른 휴대폰 번호(010 등 10~11자리)를 입력해 주세요.",
+            }),
+            { status: 400, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        const clientIp =
+          request.headers.get("CF-Connecting-IP") ||
+          request.headers.get("X-Forwarded-For")?.split(",")[0]?.trim() ||
+          "unknown";
+        const nowMs = Date.now();
+        const dayAgoMs = nowMs - 24 * 60 * 60 * 1000;
+
+        if (!env.DB) {
+          return new Response(
+            JSON.stringify({ ok: false, error: "DB가 연결되어 있지 않습니다." }),
+            { status: 500, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+        await ensureTables(env.DB);
+
+        // 스팸 및 알림톡 포인트 소진 방지 (관리자 테스트 시에만 우회)
+        if (!isAdminTest) {
+          const lastRow = await env.DB.prepare(
+            `SELECT created_at FROM phone_verifications WHERE phone = ? ORDER BY created_at DESC LIMIT 1`
+          )
+            .bind(phoneNorm)
+            .first<{ created_at: number }>();
+
+          if (lastRow && nowMs - Number(lastRow.created_at) < 60_000) {
+            const waitSec = Math.ceil(
+              (60_000 - (nowMs - Number(lastRow.created_at))) / 1000
+            );
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                error: `잠시 후 다시 시도해 주세요. (${waitSec}초 후 재발송 가능)`,
+                retryAfterSec: waitSec,
+              }),
+              {
+                status: 429,
+                headers: { "Content-Type": "application/json", ...cors },
+              }
+            );
+          }
+
+          const phoneCntRow = await env.DB.prepare(
+            `SELECT COUNT(*) AS cnt FROM phone_verifications WHERE phone = ? AND created_at > ?`
+          )
+            .bind(phoneNorm, dayAgoMs)
+            .first<{ cnt: number }>();
+          if (Number(phoneCntRow?.cnt || 0) >= 5) {
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                error: "해당 번호의 일일 인증 요청 한도(5회)를 초과했습니다.",
+              }),
+              {
+                status: 429,
+                headers: { "Content-Type": "application/json", ...cors },
+              }
+            );
+          }
+
+          if (clientIp && clientIp !== "unknown") {
+            const ipCntRow = await env.DB.prepare(
+              `SELECT COUNT(*) AS cnt FROM phone_verifications WHERE ip = ? AND created_at > ?`
+            )
+              .bind(clientIp, dayAgoMs)
+              .first<{ cnt: number }>();
+            if (Number(ipCntRow?.cnt || 0) >= 15) {
+              return new Response(
+                JSON.stringify({
+                  ok: false,
+                  error: "일일 인증 요청 한도를 초과했습니다. 내일 다시 시도해 주세요.",
+                }),
+                {
+                  status: 429,
+                  headers: { "Content-Type": "application/json", ...cors },
+                }
+              );
+            }
+          }
+        }
+
+        const otpCode = generateNumericOtp(6);
+        const expiresInSec = 300;
+        const expiresAt = nowMs + expiresInSec * 1000;
+
+        await env.DB.prepare(
+          `INSERT INTO phone_verifications (phone, code, ip, attempts, verified, token_used, expires_at, created_at)
+           VALUES (?, ?, ?, 0, 0, 0, ?, ?)`
+        )
+          .bind(phoneNorm, otpCode, clientIp, expiresAt, nowMs)
+          .run();
+
+        const sendRes = await sendAligoAlimtalk({
+          tplCode: "UQ_0189",
+          receiverPhone: phoneNorm,
+          receiverName: "고객",
+          variables: { 인증번호: otpCode },
+          failoverSms: true,
+          config: getAligoConfigFromEnv(env),
+        });
+
+        if (!sendRes.sent) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              sent: false,
+              error: `인증 알림톡 발송 실패: ${sendRes.message}`,
+              aligoCode: sendRes.code,
+            }),
+            { status: 502, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            sent: true,
+            expiresInSec,
+            cooldownSec: 60,
+            mid: sendRes.mid,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json", ...cors } }
+        );
+      } catch (err) {
+        return new Response(
+          JSON.stringify({
+            ok: false,
+            error: err instanceof Error ? err.message : "OTP_SEND_ERROR",
+          }),
+          { status: 500, headers: { "Content-Type": "application/json", ...cors } }
+        );
+      }
+    }
+
+    if (
+      url.pathname === "/api/verify-phone/confirm" &&
+      request.method === "POST"
+    ) {
+      try {
+        const body = (await request.json().catch(() => ({}))) as {
+          phone?: string;
+          code?: string;
+        };
+        const phoneNorm = normalizePhone(body.phone || "");
+        const inputCode = String(body.code || "").replace(/[^0-9]/g, "");
+
+        if (!/^01[016789]\d{7,8}$/.test(phoneNorm) || inputCode.length !== 6) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error: "휴대폰 번호와 6자리 인증번호를 정확히 입력해 주세요.",
+            }),
+            { status: 400, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        if (!env.DB) {
+          return new Response(
+            JSON.stringify({ ok: false, error: "DB가 연결되어 있지 않습니다." }),
+            { status: 500, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+        await ensureTables(env.DB);
+
+        const nowMs = Date.now();
+        const row = await env.DB.prepare(
+          `SELECT id, code, attempts, expires_at
+           FROM phone_verifications
+           WHERE phone = ? AND verified = 0 AND expires_at > ?
+           ORDER BY created_at DESC
+           LIMIT 1`
+        )
+          .bind(phoneNorm, nowMs)
+          .first<{
+            id: number;
+            code: string;
+            attempts: number;
+            expires_at: number;
+          }>();
+
+        if (!row) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error: "유효한 인증 요청이 없거나 만료되었습니다. 다시 발송해 주세요.",
+            }),
+            { status: 400, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        if (Number(row.attempts) >= 5) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error: "인증번호 입력 횟수(5회)를 초과했습니다. 새로 발송해 주세요.",
+            }),
+            { status: 429, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        if (!timingSafeEqual(String(row.code), inputCode)) {
+          const nextAttempts = Number(row.attempts) + 1;
+          await env.DB.prepare(
+            `UPDATE phone_verifications SET attempts = ? WHERE id = ?`
+          )
+            .bind(nextAttempts, row.id)
+            .run();
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error: `인증번호가 일치하지 않습니다. (${nextAttempts}/5회)`,
+            }),
+            { status: 400, headers: { "Content-Type": "application/json", ...cors } }
+          );
+        }
+
+        const verifyToken = generateHexToken(16);
+        const tokenExpiresInSec = 900;
+        const tokenExpiresAt = nowMs + tokenExpiresInSec * 1000;
+
+        await env.DB.prepare(
+          `UPDATE phone_verifications
+           SET verified = 1, verify_token = ?, expires_at = ?
+           WHERE id = ?`
+        )
+          .bind(verifyToken, tokenExpiresAt, row.id)
+          .run();
+
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            verified: true,
+            verifyToken,
+            expiresInSec: tokenExpiresInSec,
+          }),
+          { status: 200, headers: { "Content-Type": "application/json", ...cors } }
+        );
+      } catch (err) {
+        return new Response(
+          JSON.stringify({
+            ok: false,
+            error: err instanceof Error ? err.message : "OTP_CONFIRM_ERROR",
+          }),
+          { status: 500, headers: { "Content-Type": "application/json", ...cors } }
+        );
+      }
     }
 
     // ------------------------------------------------------------------------
@@ -624,6 +969,61 @@ export default {
           .toLowerCase();
         const clientPhoneRaw = String(payload.clientPhone || "").trim();
         const clientPhoneNorm = normalizePhone(clientPhoneRaw);
+
+        // 휴대전화 본인확인 OTP 토큰 강제 검증 (PHONE_OTP_ENABLED === "true" 일 때만 활성화)
+        let verifiedOtpRowId: number | null = null;
+        if (isPhoneOtpEnabled(env)) {
+          const phoneVerifyToken = String(
+            payload.phoneVerifyToken || ""
+          ).trim();
+          if (!phoneVerifyToken || !env.DB) {
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                error: "휴대전화 본인확인 인증을 먼저 완료해 주세요.",
+              }),
+              {
+                status: 400,
+                headers: { "Content-Type": "application/json", ...cors },
+              }
+            );
+          }
+          await ensureTables(env.DB);
+          const otpRow = await env.DB.prepare(
+            `SELECT id, phone, verified, token_used, expires_at
+             FROM phone_verifications
+             WHERE verify_token = ?
+             LIMIT 1`
+          )
+            .bind(phoneVerifyToken)
+            .first<{
+              id: number;
+              phone: string;
+              verified: number;
+              token_used: number;
+              expires_at: number;
+            }>();
+          if (
+            !otpRow ||
+            Number(otpRow.verified) !== 1 ||
+            Number(otpRow.token_used) === 1 ||
+            String(otpRow.phone) !== clientPhoneNorm ||
+            Number(otpRow.expires_at) < Date.now()
+          ) {
+            return new Response(
+              JSON.stringify({
+                ok: false,
+                error:
+                  "휴대전화 인증 정보가 유효하지 않거나 만료되었습니다. 다시 인증해 주세요.",
+              }),
+              {
+                status: 400,
+                headers: { "Content-Type": "application/json", ...cors },
+              }
+            );
+          }
+          verifiedOtpRowId = otpRow.id;
+        }
 
         // 기존 고객(이메일 + 전화번호) 여부 확인 -> 재방문 고객은 기존 비밀번호 유지
         let accessPassword = generateAccessPassword(6);
@@ -920,6 +1320,14 @@ export default {
               JSON.stringify(photoUrls)
             )
             .run();
+
+          if (verifiedOtpRowId !== null) {
+            await env.DB.prepare(
+              `UPDATE phone_verifications SET token_used = 1 WHERE id = ?`
+            )
+              .bind(verifiedOtpRowId)
+              .run();
+          }
         }
 
         // (D) Resend API를 통한 접수 알림 & 비밀번호 이메일 발송 (서버 검증 데이터 바인딩)

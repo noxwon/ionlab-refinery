@@ -106,6 +106,7 @@ export interface OrderSubmissionPayload {
   expectedGold: number;
   goldPrice: number;
   memo?: string;
+  phoneVerifyToken?: string;
   agreedToTerms?: boolean;
   photoNames: string[];
   photoUrls?: string[];

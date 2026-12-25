@@ -146,6 +146,21 @@ export default function IonlabRefineryPage() {
   const [legalModal, setLegalModal] = useState<"terms" | "privacy" | null>(
     null
   );
+
+  // 휴대전화 본인확인 OTP 상태 (알리고 UQ_0189 · 서버 PHONE_OTP_ENABLED 연동)
+  const [phoneOtpEnabled, setPhoneOtpEnabled] = useState<boolean>(false);
+  const [otpCode, setOtpCode] = useState<string>("");
+  const [otpSent, setOtpSent] = useState<boolean>(false);
+  const [otpSending, setOtpSending] = useState<boolean>(false);
+  const [otpConfirming, setOtpConfirming] = useState<boolean>(false);
+  const [otpCooldown, setOtpCooldown] = useState<number>(0);
+  const [otpExpiresIn, setOtpExpiresIn] = useState<number>(0);
+  const [phoneVerified, setPhoneVerified] = useState<boolean>(false);
+  const [phoneVerifyToken, setPhoneVerifyToken] = useState<string>("");
+  const [otpFeedback, setOtpFeedback] = useState<{
+    type: "success" | "error" | "info";
+    text: string;
+  } | null>(null);
   const [trackerInitial, setTrackerInitial] = useState<{
     email: string;
     phone: string;
@@ -266,6 +281,17 @@ export default function IonlabRefineryPage() {
 
   useEffect(() => {
     fetchLiveGoldPrice();
+    // 휴대전화 본인확인 OTP 활성화 여부 조회 (UQ_0189 승인 전 false)
+    fetch("/api/verify-phone/config", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.enabled === "boolean") {
+          setPhoneOtpEnabled(data.enabled);
+        }
+      })
+      .catch(() => {
+        // 기본 비활성 유지
+      });
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.get("view") === "tracker") {
@@ -429,6 +455,107 @@ export default function IonlabRefineryPage() {
     });
   };
 
+  // OTP 재발송 쿨다운 / 유효시간 카운트다운
+  useEffect(() => {
+    if (otpCooldown <= 0 && otpExpiresIn <= 0) return;
+    const timer = window.setInterval(() => {
+      setOtpCooldown((prev) => (prev > 0 ? prev - 1 : 0));
+      setOtpExpiresIn((prev) => (prev > 0 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [otpCooldown, otpExpiresIn]);
+
+  const handleSendPhoneOtp = async () => {
+    const cleanPhone = clientPhone.replace(/[^0-9]/g, "");
+    if (!/^01[016789]\d{7,8}$/.test(cleanPhone)) {
+      setOtpFeedback({
+        type: "error",
+        text: "올바른 휴대폰 번호(010 등)를 먼저 입력해 주세요.",
+      });
+      return;
+    }
+    setOtpSending(true);
+    setOtpFeedback(null);
+    try {
+      const res = await fetch("/api/verify-phone/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: cleanPhone }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok) {
+        if (typeof data?.retryAfterSec === "number") {
+          setOtpCooldown(data.retryAfterSec);
+        }
+        setOtpFeedback({
+          type: "error",
+          text: data?.error || "인증번호 발송에 실패했습니다.",
+        });
+        return;
+      }
+      setOtpSent(true);
+      setOtpCode("");
+      setPhoneVerified(false);
+      setPhoneVerifyToken("");
+      setOtpCooldown(Number(data.cooldownSec || 60));
+      setOtpExpiresIn(Number(data.expiresInSec || 300));
+      setOtpFeedback({
+        type: "info",
+        text: "카카오톡 알림톡으로 6자리 인증번호를 발송했습니다.",
+      });
+    } catch {
+      setOtpFeedback({
+        type: "error",
+        text: "네트워크 오류로 발송에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+      });
+    } finally {
+      setOtpSending(false);
+    }
+  };
+
+  const handleConfirmPhoneOtp = async () => {
+    const cleanPhone = clientPhone.replace(/[^0-9]/g, "");
+    const cleanCode = otpCode.replace(/[^0-9]/g, "");
+    if (cleanCode.length !== 6) {
+      setOtpFeedback({
+        type: "error",
+        text: "6자리 인증번호를 정확히 입력해 주세요.",
+      });
+      return;
+    }
+    setOtpConfirming(true);
+    setOtpFeedback(null);
+    try {
+      const res = await fetch("/api/verify-phone/confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: cleanPhone, code: cleanCode }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.verifyToken) {
+        setOtpFeedback({
+          type: "error",
+          text: data?.error || "인증번호가 일치하지 않습니다.",
+        });
+        return;
+      }
+      setPhoneVerified(true);
+      setPhoneVerifyToken(String(data.verifyToken));
+      setOtpExpiresIn(0);
+      setOtpFeedback({
+        type: "success",
+        text: "휴대전화 본인확인이 완료되었습니다.",
+      });
+    } catch {
+      setOtpFeedback({
+        type: "error",
+        text: "네트워크 오류로 확인에 실패했습니다.",
+      });
+    } finally {
+      setOtpConfirming(false);
+    }
+  };
+
   const handleOrderSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -439,6 +566,12 @@ export default function IonlabRefineryPage() {
     }
     if (!clientPhone.trim()) {
       setFormError("연락처(휴대폰 번호)를 입력해 주세요.");
+      return;
+    }
+    if (phoneOtpEnabled && (!phoneVerified || !phoneVerifyToken)) {
+      setFormError(
+        "스팸 방지 및 본인 확인을 위해 휴대폰 번호 카카오톡 인증을 먼저 완료해 주세요."
+      );
       return;
     }
     if (!clientEmail.trim() || !clientEmail.includes("@")) {
@@ -579,6 +712,7 @@ export default function IonlabRefineryPage() {
       expectedGold: formEstimate.expectedGold,
       goldPrice: formEstimate.goldPrice,
       memo: memo.trim(),
+      phoneVerifyToken: phoneOtpEnabled ? phoneVerifyToken : undefined,
       photoNames:
         uploadedPhotos.length > 0
           ? uploadedPhotos.map((p) => p.name)
@@ -1932,17 +2066,98 @@ export default function IonlabRefineryPage() {
               <div>
                 <label className="block text-xs font-bold text-zinc-300">
                   연락처 (휴대폰 번호) <span className="text-rose-400">*</span>
+                  {phoneOtpEnabled && phoneVerified && (
+                    <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                      <CheckCircle2 className="h-3 w-3" />
+                      인증 완료
+                    </span>
+                  )}
                 </label>
-                <div className="relative mt-1.5">
-                  <Phone className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
-                  <input
-                    type="tel"
-                    placeholder="예: 010-1234-5678"
-                    value={clientPhone}
-                    onChange={(e) => setClientPhone(e.target.value)}
-                    className="w-full rounded-2xl border border-white/15 bg-[#080A0E] py-3 pr-4 pl-10 text-sm text-white placeholder-slate-500 focus:border-[#D4AF37] focus:outline-none"
-                  />
+                <div className="mt-1.5 flex items-center gap-2">
+                  <div className="relative flex-1">
+                    <Phone className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                    <input
+                      type="tel"
+                      placeholder="예: 010-1234-5678"
+                      value={clientPhone}
+                      onChange={(e) => {
+                        setClientPhone(e.target.value);
+                        if (phoneVerified || otpSent || phoneVerifyToken) {
+                          setPhoneVerified(false);
+                          setPhoneVerifyToken("");
+                          setOtpSent(false);
+                          setOtpCode("");
+                          setOtpFeedback(null);
+                        }
+                      }}
+                      className="w-full rounded-2xl border border-white/15 bg-[#080A0E] py-3 pr-4 pl-10 text-sm text-white placeholder-slate-500 focus:border-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+                  {phoneOtpEnabled && (
+                    <button
+                      type="button"
+                      disabled={otpSending || otpCooldown > 0 || phoneVerified}
+                      onClick={handleSendPhoneOtp}
+                      className="shrink-0 whitespace-nowrap rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-3 py-3 text-xs font-semibold text-[#F2D98D] transition hover:bg-[#D4AF37]/20 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {phoneVerified
+                        ? "인증됨"
+                        : otpSending
+                          ? "발송중..."
+                          : otpCooldown > 0
+                            ? `재발송 (${otpCooldown}s)`
+                            : otpSent
+                              ? "재발송"
+                              : "인증번호 발송"}
+                    </button>
+                  )}
                 </div>
+
+                {phoneOtpEnabled && otpSent && !phoneVerified && (
+                  <div className="mt-2 flex items-center gap-2">
+                    <div className="relative flex-1">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        placeholder="인증번호 6자리 입력"
+                        value={otpCode}
+                        onChange={(e) =>
+                          setOtpCode(e.target.value.replace(/[^0-9]/g, ""))
+                        }
+                        className="w-full rounded-xl border border-[#D4AF37]/40 bg-[#080A0E] px-3 py-2 font-mono text-sm tracking-widest text-white placeholder:font-sans placeholder:tracking-normal placeholder-slate-500 focus:border-[#D4AF37] focus:outline-none"
+                      />
+                      {otpExpiresIn > 0 && (
+                        <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-xs text-[#E8C96D]">
+                          {Math.floor(otpExpiresIn / 60)}:
+                          {String(otpExpiresIn % 60).padStart(2, "0")}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      disabled={otpConfirming || otpCode.length !== 6}
+                      onClick={handleConfirmPhoneOtp}
+                      className="luxury-gold-btn shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold disabled:opacity-50"
+                    >
+                      {otpConfirming ? "확인중..." : "인증 확인"}
+                    </button>
+                  </div>
+                )}
+
+                {phoneOtpEnabled && otpFeedback && (
+                  <p
+                    className={`mt-1.5 text-xs ${
+                      otpFeedback.type === "success"
+                        ? "text-emerald-300"
+                        : otpFeedback.type === "error"
+                          ? "text-rose-300"
+                          : "text-[#F2D98D]"
+                    }`}
+                  >
+                    {otpFeedback.text}
+                  </p>
+                )}
               </div>
 
               <div>

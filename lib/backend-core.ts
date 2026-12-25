@@ -515,7 +515,8 @@ export type AligoTemplateCode =
   | "UN_8298" // STEP04 최종정산 및 출고마감 안내
   | "UN_8299" // 입고모재 중량오차 작업비 정산안내
   | "UN_8300" // 현금정산 세무신고 증빙서류 요청
-  | "UN_8301"; // 관리자용 신규 위탁정련 접수알림
+  | "UN_8301" // 관리자용 신규 위탁정련 접수알림
+  | "UQ_0189"; // 휴대전화 본인확인 인증번호 안내
 
 export interface AligoEnvConfig {
   apiKey?: string;
@@ -741,6 +742,21 @@ export const ALIGO_TEMPLATE_MAP: Record<
     buttonName: "관리자 콘솔 바로가기",
     buttonUrlTemplate: "https://refinery.techplay.blog/admin",
   },
+  UQ_0189: {
+    code: "UQ_0189",
+    name: "휴대전화 본인확인 인증번호 안내",
+    subject: "[이온랩 리파이너리] 휴대전화 인증번호 안내",
+    content: `[이온랩 리파이너리] 휴대전화 인증번호 안내
+
+위탁 정련 접수 신청을 위한 본인 확인 인증번호입니다.
+
+■ 인증번호 : #{인증번호}
+■ 유효시간 : 5분
+
+본인이 요청하지 않은 경우 이 메시지를 무시해 주세요.`,
+    buttonName: "",
+    buttonUrlTemplate: "",
+  },
 };
 
 function resolveAligoConfig(cfg?: AligoEnvConfig): {
@@ -897,17 +913,19 @@ export async function sendAligoAlimtalk(params: {
   let rawContent = fallbackDef.content;
   const rawSubject = fallbackDef.subject;
   let rawEmTitle = "";
-  let rawButtons: Array<Record<string, string>> = [
-    {
-      name: fallbackDef.buttonName,
-      linkType: "WL",
-      linkTypeName: "웹링크",
-      linkMo: fallbackDef.buttonUrlTemplate,
-      linkPc: fallbackDef.buttonUrlTemplate,
-      linkIos: "",
-      linkAnd: "",
-    },
-  ];
+  let rawButtons: Array<Record<string, string>> = fallbackDef.buttonName
+    ? [
+        {
+          name: fallbackDef.buttonName,
+          linkType: "WL",
+          linkTypeName: "웹링크",
+          linkMo: fallbackDef.buttonUrlTemplate,
+          linkPc: fallbackDef.buttonUrlTemplate,
+          linkIos: "",
+          linkAnd: "",
+        },
+      ]
+    : [];
 
   let activeBaseUrl = baseUrl;
 
